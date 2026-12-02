@@ -1,15 +1,16 @@
-/* 胃安 / TummyBuddy — 核心状态、路由、定位、语音与通用 UI */
+/* 胃安 / Weisafety — 核心状态、路由、定位、语音与通用 UI */
 (function () {
   'use strict';
   const WA = window.WA;
 
   /* ---------- 基础 ---------- */
   WA.APP_NAME = '胃安';
-  WA.APP_NAME_EN = 'TummyBuddy';
-  WA.VERSION = '0.3.0';
+  WA.APP_NAME_EN = 'Weisafety';
+  WA.VERSION = '0.3.6';
+  WA.UPDATED = '2026-12-02';
   WA.STORAGE_KEY = 'weian.tummybuddy.v2';
   WA.screens = {};
-  WA.appScreens = ['home', 'profile', 'emergency', 'moderate', 'mild', 'result', 'learn', 'about'];
+  WA.appScreens = ['home', 'triage', 'profile', 'emergency', 'moderate', 'mild', 'result', 'learn', 'about', 'history'];
 
   const DEFAULT_PROFILE = {
     name: '', age: '', ageRange: '', sex: '', bodyType: '', pregnant: 'no', bloodType: '',
@@ -27,7 +28,7 @@
       answers: {
         chief: [], location: '', duration: '', severity: 5,
         description: '', keywords: [],
-        meal: '', stool: '', coldHeat: '', sleep: '', mood: '',
+        meal: '', stool: '', coldHeat: '', sleep: '', mood: '', alcohol: '', smoke: '',
         diet: [], tongueColor: '', tongueCoat: '', teethMarks: '', nails: '',
         redFlags: []
       },
@@ -61,7 +62,8 @@
     consentAt: null,
     location: { status: 'idle', lat: null, lng: null, accuracy: null, updatedAt: null, address: '', region: '', source: '', components: null, geocoding: false, geocodeError: false, geocodeProvider: '', geocodePartial: false },
     profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
-    settings: { bigText: false, resultBig: false, autoSend: false },
+    settings: { bigText: false, resultBig: false, dark: false, autoSend: false },
+    resultHistory: false,
     mild: defaultMild(),
     moderate: defaultModerate(),
     result: null,
@@ -201,21 +203,13 @@
 
   WA.logo = function (size) {
     const s = size || 44;
-    return '<svg class="logo-svg" width="' + s + '" height="' + s + '" viewBox="0 0 64 64" role="img" aria-label="' +
-      WA.L('胃安小安标志', 'TummyBuddy logo') + '">' +
-      '<rect width="64" height="64" rx="18" fill="#2F5A4A"/>' +
-      '<path d="M30 12.5c-6.4 2-8.6 8.4-4.4 13.5 2.2 2.7 1 4.9-1.8 7.6-6.1 5.8-7 13.3-1.9 18.5 6.3 6.4 18 6 24.5-.8 5.7-6.1 4.5-14.6-1.4-20.3-4.2-4.1-8.9-6.1-10.4-11.1-.8-3.2-1.9-6.1-4.6-7.4Z" fill="#F6EEDD" stroke="#F6EEDD" stroke-width="1.2"/>' +
-      '<path d="M35.5 12.8c.4-3.7 3.2-5.5 6.4-4.6 2.1.6 3.4 2.5 3.2 4.6-2.8.1-5.8.7-9.6 2.1Z" fill="#D9A05B"/>' +
-      '<circle cx="27.6" cy="31" r="1.7" fill="#2F5A4A"/><circle cx="37.8" cy="31" r="1.7" fill="#2F5A4A"/>' +
-      '<path d="M28.9 37.2c2 2.2 5 2.2 7 .1" fill="none" stroke="#2F5A4A" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<circle cx="23.4" cy="35.7" r="2.4" fill="#D98B72" opacity=".65"/><circle cx="42.2" cy="35.7" r="2.4" fill="#D98B72" opacity=".65"/>' +
-      '</svg>';
+    return '<img class="logo-img" src="assets/logo.webp" width="' + s + '" height="' + s + '" alt="" decoding="async">';
   };
 
   WA.mascot = function (size, mood) {
     const s = size || 120;
     return '<svg class="mascot-svg mood-' + (mood || 'calm') + '" width="' + s + '" height="' + s + '" viewBox="0 0 140 140" role="img" aria-label="' +
-      WA.L('小安，一个会陪你说话的胃', 'An, a friendly stomach companion') + '">' +
+      WA.L('胃安标志', 'Weisafety mark') + '">' +
       '<ellipse cx="70" cy="124" rx="36" ry="6" fill="#2F5A4A" opacity=".10"/>' +
       '<path d="M65 30c-13 4-17 17-9 27 4 5 2 9-4 14-12 11-14 26-4 36 12 13 35 12 47-2 11-12 9-28-3-39-8-8-17-12-20-22-2-6-3-11-7-14Z" fill="#F6EEDD" stroke="#2F5A4A" stroke-width="3"/>' +
       '<path d="M76 28c1-7 6-10 12-8 4 1 6 5 6 9-5 0-10 1-18 4Z" fill="#D9A05B"/>' +
@@ -322,7 +316,7 @@
     const lang = WA.lang();
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     document.body.dataset.lang = lang;
-    document.title = lang === 'en' ? 'TummyBuddy · Stomach Health Check' : '胃安 · 胃部健康自测';
+    document.title = lang === 'en' ? 'Weisafety · Stomach symptoms and care guide' : '胃安 · 胃部不适，先判断要不要就医';
     if (WA.state.phase !== 'app' || WA.state.screen !== 'emergency' || !WA.state.settings.bigText) document.body.classList.remove('emergency-bigtext');
     if (!WA.state.lang) {
       app.innerHTML = WA.screens.language ? WA.screens.language() : '';
@@ -340,6 +334,7 @@
     document.body.classList.toggle('emergency-bigtext', screen === 'emergency' && WA.state.settings.bigText);
     document.body.classList.toggle('on-emergency', screen === 'emergency');
     document.body.classList.toggle('has-sticky', !!document.querySelector('.sticky-actions'));
+    WA.applyTheme();
     if (WA.state.ui.music) document.body.classList.add('music-on'); else document.body.classList.remove('music-on');
   };
 
@@ -355,6 +350,7 @@
     document.body.classList.toggle('emergency-bigtext', screen === 'emergency' && WA.state.settings.bigText);
     document.body.classList.toggle('on-emergency', screen === 'emergency');
     document.body.classList.toggle('has-sticky', !!document.querySelector('.sticky-actions'));
+    WA.applyTheme();
   };
 
   WA.chrome = function () {
@@ -363,16 +359,16 @@
     const located = !!(loc.lat || loc.address);
     const navItems = [
       { id: 'home', label: WA.L('首页', 'Home'), icon: 'home' },
-      { id: 'triage', label: WA.L('分诊', 'Triage'), icon: 'grid' },
-      { id: 'learn', label: WA.L('养胃课', 'Learn'), icon: 'book' },
+      { id: 'triage', label: WA.L('判断', 'Check'), icon: 'grid' },
+      { id: 'learn', label: WA.L('养胃小课', 'Learn'), icon: 'book' },
       { id: 'about', label: WA.L('关于', 'About'), icon: 'info' }
     ];
-    const active = s.screen === 'home' ? 'home' : (['emergency', 'moderate', 'mild', 'result'].includes(s.screen) ? 'triage' : s.screen);
+    const active = s.screen === 'home' ? 'home' : (['emergency', 'moderate', 'mild', 'result', 'triage'].includes(s.screen) ? 'triage' : s.screen);
     return '<header class="topbar">' +
-      '<a class="brand" href="#" data-action="home" aria-label="' + WA.L('胃安首页', 'TummyBuddy home') + '">' +
+      '<a class="brand" href="#" data-action="home" aria-label="' + WA.L('胃安首页', 'Weisafety home') + '">' +
         WA.logo(40) +
         '<span class="brand-copy"><strong>' + (WA.lang() === 'en' ? WA.APP_NAME_EN : WA.APP_NAME) + '</strong>' +
-        '<small>' + WA.L('胃部健康自测', 'Stomach health check') + '</small></span>' +
+        '<small>' + WA.L('胃部不适 · 就医参考', 'Stomach symptoms · care guide') + '</small></span>' +
       '</a>' +
       '<nav class="desktop-nav" aria-label="' + WA.L('主导航', 'Main navigation') + '">' +
         navItems.map(function (n) {
@@ -380,9 +376,12 @@
         }).join('') +
       '</nav>' +
       '<div class="top-actions">' +
+        '<button type="button" class="ui-toggle ui-toggle-text' + (s.settings.bigText ? ' is-on' : '') + '" data-action="toggle-bigtext" aria-pressed="' + !!s.settings.bigText + '" aria-label="' + WA.L('大字模式', 'Large text') + '" title="' + WA.L('大字模式', 'Large text') + '">A</button>' +
+        '<button type="button" class="ui-toggle' + (s.settings.dark ? ' is-on' : '') + '" data-action="toggle-dark" aria-pressed="' + !!s.settings.dark + '" aria-label="' + WA.L('暗色模式', 'Dark mode') + '" title="' + WA.L('暗色模式', 'Dark mode') + '">' + WA.icon('moon') + '</button>' +
         '<button type="button" class="location-chip' + (located ? ' is-on' : ' is-off') + '" data-action="open-location" aria-label="' + WA.L('定位状态，点击管理', 'Location status, tap to manage') + '">' +
           '<span class="status-dot"></span><span class="location-text">' + (located ? WA.L('已定位', 'Located') : WA.L('未定位', 'No location')) + '</span>' +
         '</button>' +
+        '<button type="button" class="ui-toggle history-toggle" data-action="open-history" aria-label="' + WA.L('历史检查记录', 'Past results') + '" title="' + WA.L('历史检查记录', 'Past results') + '">' + WA.icon('clock') + '</button>' +
         '<button type="button" class="lang-chip" data-action="toggle-lang" aria-label="' + WA.L('切换到英文', 'Switch to Chinese') + '">' + (WA.lang() === 'en' ? '中' : 'EN') + '</button>' +
         '<button type="button" class="avatar-button" data-action="nav" data-nav="profile" aria-label="' + WA.L('我的档案', 'My file') + '">' +
           (s.profile.name ? WA.esc(s.profile.name.slice(0, 1)) : WA.icon('user')) +
@@ -393,10 +392,10 @@
 
   WA.tabbar = function () {
     const s = WA.state.screen;
-    const active = s === 'home' ? 'home' : (['emergency', 'moderate', 'mild', 'result'].includes(s) ? 'triage' : (s === 'profile' ? 'profile' : (s === 'learn' ? 'learn' : '')));
+    const active = s === 'home' ? 'home' : (['emergency', 'moderate', 'mild', 'result', 'triage'].includes(s) ? 'triage' : (s === 'profile' || s === 'history' ? 'profile' : (s === 'learn' ? 'learn' : '')));
     const items = [
       { id: 'home', label: WA.L('首页', 'Home'), icon: 'home', action: 'home' },
-      { id: 'triage', label: WA.L('自测', 'Check'), icon: 'grid', action: 'triage' },
+      { id: 'triage', label: WA.L('判断', 'Check'), icon: 'grid', action: 'triage' },
       { id: 'profile', label: WA.L('档案', 'File'), icon: 'user', action: 'profile' },
       { id: 'learn', label: WA.L('养胃课', 'Learn'), icon: 'book', action: 'learn' }
     ];
@@ -479,7 +478,7 @@
     const addr = WA.fullAddress(loc) || p.address || WA.L('地址未填写', 'Address not set');
     const medText = [WA.medLabels().join('、'), p.medsOther].filter(Boolean).join('；') || WA.L('未填写', 'Not set');
     const bits = [
-      WA.L('【胃安急救信息】', '[TummyBuddy emergency info]'),
+      WA.L('【胃安急救信息】', '[Weisafety emergency info]'),
       WA.L('姓名：', 'Name: ') + (p.name || WA.L('未填写', 'Not set')),
       WA.L('年龄：', 'Age: ') + WA.ageLabel(),
       WA.L('省市区街道：', 'Province / city / district / street: ') + region,
@@ -492,6 +491,46 @@
       WA.L('请派救护车。', 'Please send an ambulance.')
     ];
     return bits.join('\n');
+  };
+
+  /* ---------- 主题 ---------- */
+  WA.applyTheme = function () {
+    const dark = !!(WA.state.settings && WA.state.settings.dark);
+    document.body.classList.toggle('dark', dark);
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#141715' : '#F6F0E4');
+  };
+
+  /* ---------- 历史检查记录（只存本机） ---------- */
+  WA.HISTORY_KEY = 'wa.history.v1';
+  WA.history = {
+    read: function () {
+      try {
+        const raw = localStorage.getItem(WA.HISTORY_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (err) { return []; }
+    },
+    write: function (list) {
+      try { localStorage.setItem(WA.HISTORY_KEY, JSON.stringify(list.slice(0, 30))); } catch (err) { /* 配额满就不存 */ }
+    },
+    add: function (result) {
+      if (!result) return [];
+      const list = WA.history.read();
+      list.unshift({ id: 'h' + Date.now() + Math.floor(Math.random() * 1000), ts: Date.now(), result: result });
+      WA.history.write(list);
+      return WA.history.read();
+    },
+    remove: function (id) {
+      const list = WA.history.read().filter(function (x) { return x.id !== id; });
+      WA.history.write(list);
+      return list;
+    },
+    clear: function () {
+      try { localStorage.removeItem(WA.HISTORY_KEY); } catch (err) { /* ignore */ }
+    },
+    count: function () { return WA.history.read().length; }
   };
 
   /* ---------- 定位 ---------- */
@@ -1199,7 +1238,7 @@
     if (q.get('demo') !== '1') return false;
     const lang = q.get('lang') === 'en' ? 'en' : 'zh';
     const screen = q.get('screen') || 'home';
-    WA.seedDemo({ lang: lang, screen: ['home', 'profile', 'emergency', 'moderate', 'mild', 'result', 'learn', 'about'].includes(screen) ? screen : 'home' });
+    WA.seedDemo({ lang: lang, screen: ['home', 'triage', 'history', 'profile', 'emergency', 'moderate', 'mild', 'result', 'learn', 'about'].includes(screen) ? screen : 'home' });
     const step = q.get('step');
     if (step != null) {
       if (WA.state.screen === 'mild') WA.state.mild.step = Math.max(0, Math.min(5, Number(step) || 0));
@@ -1208,6 +1247,7 @@
     if (q.get('pregnant') === '1') WA.state.profile.pregnant = 'yes';
     if (q.get('bigtext') === '1') WA.state.settings.bigText = true;
     if (q.get('resultbig') === '1' || q.get('bigtext') === '1') WA.state.settings.bigText = true;
+    if (q.get('dark') === '1') WA.state.settings.dark = true;
     if (q.get('setup') === '1') {
       WA.state.phase = 'setup';
       WA.state.setupStep = q.get('step') === '2' ? 1 : 0;

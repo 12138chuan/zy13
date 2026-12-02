@@ -1,4 +1,4 @@
-/* 胃安 / TummyBuddy — 交互、分诊规则与流程 */
+/* 胃安 / Weisafety — 交互、分诊规则与流程 */
 (function () {
   'use strict';
   const WA = window.WA;
@@ -26,7 +26,7 @@
       answers: {
         chief: [], location: '', duration: '', severity: 5,
         description: '', keywords: [],
-        meal: '', stool: '', coldHeat: '', sleep: '', mood: '',
+        meal: '', stool: '', coldHeat: '', sleep: '', mood: '', alcohol: '', smoke: '',
         diet: [], tongueColor: '', tongueCoat: '', teethMarks: '', nails: '',
         redFlags: []
       },
@@ -374,10 +374,10 @@
     const has = !!(loc.lat || loc.address);
     const region = WA.regionText(loc);
     const body = '<div class="loc-modal">' +
-      '<div class="loc-modal-map"><span class="live-dot"></span><div><strong>' + (has ? L('实时定位已开启', 'Live location is on') : L('实时定位未开启', 'Live location is off')) + '</strong><small>' + esc(region || (loc.geocoding ? L('正在解析省 / 市 / 区 / 街道…', 'Resolving region…') : L('急救时无法自动播报位置。', 'We cannot read your location in an emergency.'))) + '</small></div></div>' +
+      '<div class="loc-modal-map"><span class="live-dot"></span><div><strong>' + (has ? L('已记录位置', 'Location saved') : L('位置未记录', 'No location saved')) + '</strong><small>' + esc(region || (loc.geocoding ? L('正在解析省 / 市 / 区 / 街道…', 'Resolving region…') : L('急救时仍需你口述地址。', 'In an emergency you will still need to say the address yourself.'))) + '</small></div></div>' +
       '<div class="loc-modal-address">' + esc(has ? WA.fullAddress(loc) || WA.locationText() : L('尚未定位', 'No location yet')) + '</div>' +
       '<div class="loc-modal-meta"><span>' + icon('locate') + WA.coordText(loc) + '</span><span>±' + (loc.accuracy ? Math.round(loc.accuracy) : '—') + ' m</span><span>' + WA.timeAgo(loc.updatedAt) + '</span></div>' +
-      '<p>' + L('急救播报会包含省 / 市 / 区 / 街道。为解析行政区划，坐标会发送给 OpenStreetMap；不会发送个人资料。', 'Emergency read-out includes province / city / district / street. Coordinates are sent to OpenStreetMap to resolve the region; no personal data is sent.') + '</p>' +
+      '<p>' + L('位置只在急救页打开时更新，离开后停止，不在后台持续追踪。为把坐标换成省 / 市 / 区 / 街道，坐标会发送给 OpenStreetMap 和备用区划服务（BigDataCloud）；不会发送档案、病史或照片。', 'Location updates only while the emergency page is open and stops when you leave — no background tracking. To turn coordinates into a province / city / district / street, they are sent to OpenStreetMap and a backup service (BigDataCloud). Your file, history and photos are not sent.') + '</p>' +
       '<div class="loc-modal-actions"><button type="button" class="btn btn-primary btn-small" data-action="modal-request-location">' + icon('locate') + L('重新定位', 'Refresh location') + '</button><button type="button" class="btn btn-ghost btn-small" data-action="lookup-address">' + icon('search') + L('解析省市区', 'Resolve region') + '</button><button type="button" class="btn btn-ghost btn-small" data-action="modal-manual-location">' + L('手动填写', 'Enter manually') + '</button></div>' +
     '</div>';
     WA.openModal({ title: L('定位与急救地址', 'Location & emergency address'), kicker: L('LOCATION', 'LOCATION'), body: body, actions: [{ label: L('关闭', 'Close'), style: 'btn-ghost' }] });
@@ -470,7 +470,7 @@
   function openSkipProfileModal() {
     WA.openModal({
       title: L('先完成急救档案', 'Finish your emergency file first'), kicker: L('ONE MORE STEP', 'ONE MORE STEP'), danger: true,
-      body: '<p>' + L('这一步还没结束。现在离开，急救卡可能缺少年龄、病史、用药、过敏或联系人。至少填年龄、性别和一个紧急联系人；病历照片可以不上传。', 'This step is not finished. If you leave now, your emergency card may be missing age, history, medicines, allergies or a contact. Fill at least age, sex and one emergency contact. Record photos are optional.') + '</p>',
+      body: '<p>' + L('这一步还没结束。现在离开，急救卡可能缺少年龄、病史、用药、过敏或联系人。至少填年龄、性别和一个紧急联系人；病历照片可以跳过。', 'This step is not finished. If you leave now, your emergency card may be missing age, history, medicines, allergies or a contact. Fill at least age, sex and one emergency contact. Record photos are optional.') + '</p>',
       actions: [
         { label: L('继续填写', 'Keep filling it in'), style: 'btn-primary' },
         { label: L('仍然跳过', 'Skip anyway'), style: 'btn-ghost', onClick: function () { WA.finishOnboarding(true); } }
@@ -778,6 +778,8 @@
     if (DUR_LABEL[a.duration]) reasons.push(tx(DUR_LABEL[a.duration]));
     if (MEAL_LABEL[a.meal]) reasons.push(tx(MEAL_LABEL[a.meal]));
     if (MOOD_LABEL[a.mood]) reasons.push(tx(MOOD_LABEL[a.mood]));
+    if (a.alcohol === 'daily' || a.alcohol === 'weekly') reasons.push(L('饮酒', 'Alcohol'));
+    if (a.smoke === 'daily') reasons.push(L('吸烟', 'Smoking'));
     return {
       kind: 'mild', conditionId: id, condition: condition, patternId: pickPattern(),
       deptKey: deptKey, urgency: urgency,
@@ -806,6 +808,8 @@
     }
     const result = buildModerateResult();
     WA.state.result = result;
+    WA.state.resultHistory = false;
+    if (!WA.state.demo) WA.history.add(result);
     showAnalyzing(function () { WA.go('result'); });
   }
 
@@ -814,6 +818,8 @@
     a.keywords = extractKeywords(a.description);
     const result = buildMildResult();
     WA.state.result = result;
+    WA.state.resultHistory = false;
+    if (!WA.state.demo) WA.history.add(result);
     showAnalyzing(function () { WA.go('result'); });
   }
 
@@ -1075,9 +1081,40 @@
       case 'back':
         WA.back();
         return;
-      case 'scroll-entries': {
-        const entries = document.getElementById('entries');
-        if (entries) entries.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      case 'scroll-entries':
+      case 'open-triage':
+        WA.go('triage');
+        return;
+      case 'toggle-dark': {
+        WA.state.settings.dark = !WA.state.settings.dark;
+        WA.save();
+        WA.applyTheme();
+        WA.renderScreen();
+        WA.toast(WA.state.settings.dark ? L('暗色模式已开启，夜间不刺眼。', 'Dark mode on — easier at night.') : L('已切换回浅色。', 'Back to light mode.'), 'success', 2200);
+        return;
+      }
+      case 'open-history':
+        WA.go('history');
+        return;
+      case 'view-history': {
+        const item = WA.history.read().find(function (x) { return x.id === trigger.dataset.id; });
+        if (!item) { WA.toast(L('这条记录已经不在了。', 'That record is gone.'), 'warn'); return; }
+        WA.state.result = item.result;
+        WA.state.resultHistory = true;
+        WA.go('result');
+        return;
+      }
+      case 'delete-history': {
+        WA.history.remove(trigger.dataset.id);
+        WA.renderScreen();
+        WA.toast(L('已删除这条记录。', 'Record deleted.'), 'success');
+        return;
+      }
+      case 'clear-history': {
+        if (!window.confirm(L('确定清空全部历史记录？清空后无法恢复。', 'Clear all past results? This cannot be undone.'))) return;
+        WA.history.clear();
+        WA.renderScreen();
+        WA.toast(L('已清空历史记录。', 'History cleared.'), 'success');
         return;
       }
       case 'open-camera':
@@ -1246,7 +1283,7 @@
           WA.openModal({
             title: L('这可能是心脏问题。', 'This could be a heart problem.'),
             kicker: L('STOP AND CHECK', 'STOP AND CHECK'), danger: true,
-            body: '<p>' + L('胸闷、压迫感、大汗或放射到左肩 / 下颌，不能先按胃病处理。若症状正在持续，<strong>现在拨打 120（测试）</strong>，不要自己开车，不要先做胃镜。', 'Chest pressure, sweating or pain spreading to the left shoulder or jaw cannot be treated as gastritis first. If symptoms are ongoing, <strong>call 120 (test) now</strong>. Do not drive. Do not start with gastroscopy.') + '</p><a class="btn btn-danger btn-block" href="tel:120" data-action="call120">' + icon('phone') + L('拨打 120（测试）', 'Call 120 (test)') + '</a>',
+            body: '<p>' + L('胸闷、压迫感、大汗或放射到左肩 / 下颌，不能先按胃病处理。若症状正在持续，<strong>现在拨打 120</strong>，不要自己开车，不要先做胃镜。', 'Chest pressure, sweating or pain spreading to the left shoulder or jaw cannot be treated as gastritis first. If symptoms are ongoing, <strong>call 120 now</strong>. Do not drive. Do not start with gastroscopy.') + '</p><a class="btn btn-danger btn-block" href="tel:120" data-action="call120">' + icon('phone') + L('拨打 120', 'Call 120') + '</a>',
             actions: [{ label: L('症状不是心脏，继续胃部核对', 'It is not cardiac — continue the stomach check'), style: 'btn-ghost' }]
           });
         }
@@ -1385,10 +1422,9 @@
     }
     else if (id === 'learn') WA.go('learn');
     else if (id === 'about') WA.go('about');
-    else if (id === 'triage') {
-      WA.go('home');
-      setTimeout(function () { const el = document.getElementById('entries'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
-    } else WA.go('home');
+    else if (id === 'history') WA.go('history');
+    else if (id === 'triage') WA.go('triage');
+    else WA.go('home');
   }
 
   function validateMildStep() {
@@ -1451,67 +1487,72 @@
     WA.dictation.recognition = rec;
     WA.dictation.active = true;
     WA.dictation.supported = true;
+
     const ta = document.querySelector('[data-mild-input="description"]');
     if (!ta) { WA.dictation.active = false; return; }
     const status = document.getElementById('dictation-status');
+    // 关键：底稿 = 上一次已经写好的全部内容；本次只往后加，绝不覆盖。
+    const base = ta.value || '';
+    let committed = '';      // 本次已确认的句子
+    let interim = '';        // 正在识别的那一句
+    let done = 0;            // 已经结算过的 result 下标，避免重复追加
+    const joiner = base.trim() ? ' ' : '';
+
+    function preview() {
+      return (base + joiner + committed + interim).replace(/[ \t]+/g, ' ').replace(/ *([，。！？、；：,.!?;:]) */g, '$1').trim();
+    }
+
     if (status) {
-      status.textContent = ta.value.trim()
-        ? L('正在听…会接在现有文字后面，不会覆盖。', 'Listening… new words are added after your existing text.')
+      status.textContent = base.trim()
+        ? L('正在听…新内容会接在后面，不会覆盖。', 'Listening… new words are added after your text.')
         : L('正在听…说完会自动停。', 'Listening… it stops automatically.');
     }
     const btn = document.querySelector('[data-action="dictation"]');
     if (btn) { btn.classList.add('is-recording'); const span = btn.querySelector('span'); if (span) span.textContent = L('正在听…点一下停止', 'Listening… tap to stop'); }
 
-    // 底稿只在开始时取一次：所有中间结果都从底稿重算，既不重复，也不冲掉已经写过的话。
-    let baseText = ta.value || '';
-    let finalText = '';
-    let interimText = '';
-    let lastPreview = baseText;
-
-    function compose() {
-      return [baseText, finalText, interimText].filter(function (x) { return x && String(x).trim(); })
-        .join(' ').replace(/\s+/g, ' ').replace(/\s+([，。！？、；：,.!?;:])/g, '$1').trim();
-    }
-
     rec.onresult = function (event) {
-      // 用户一边听一边手动改字：把改后的内容当作新底稿，不跟他抢输入框
-      if (ta.value !== lastPreview) {
-        baseText = ta.value || '';
-        finalText = '';
-        interimText = '';
-      }
-      let interim = '';
+      let live = '';
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const transcript = event.results[i][0].transcript;
-        if (event.results[i].isFinal) finalText += transcript;
-        else interim += transcript;
+        const res = event.results[i];
+        const text = res[0] ? res[0].transcript : '';
+        if (res.isFinal && i >= done) { committed += text; done = i + 1; }
+        else if (!res.isFinal) live += text;
       }
-      interimText = interim;
-      lastPreview = compose();
-      ta.value = lastPreview;
-      if (status) status.textContent = L('正在听…', 'Listening…') + (finalText ? L(' 已听到：', ' Heard: ') + finalText.trim() : '');
+      interim = live;
+      ta.value = preview();
+      if (status) status.textContent = L('正在听…', 'Listening…') + (committed ? L(' 已听到：', ' Heard: ') + committed.trim() : '');
     };
 
-    rec.onerror = function (e) {
+    function finish() {
+      if (!WA.dictation.active) return;
       WA.dictation.active = false;
-      WA.toast(L('语音识别没有成功：', 'Voice recognition failed: ') + (e.error || ''), 'warn');
-      refreshPreserveScroll();
-    };
-
-    rec.onend = function () {
-      WA.dictation.active = false;
-      // 以输入框当前内容为准：用户中途手动改的字、之前说过的话，都保留
+      WA.dictation.recognition = null;
       const value = (ta.value || '').trim();
       const a = WA.state.mild.answers;
       a.description = value;
       a.keywords = extractKeywords(value);
       refreshPreserveScroll();
       if (value) {
-        WA.toast(L('已保留并写入你的描述。想补充可以再点一次“继续说”。', 'Saved. Tap “Keep talking” to add more.'), 'success', 3000);
+        WA.toast(base.trim()
+          ? L('已接在原来的描述后面。还想加就再点一次。', 'Added after your existing text. Tap again to add more.')
+          : L('已写入描述。想补充可以再点一次。', 'Saved. Tap again to add more.'), 'success', 2800);
       } else {
         WA.toast(L('没有听清，再试一次或直接打字。', 'Did not catch that. Try again or type.'), 'warn');
       }
+    }
+
+    rec.onerror = function (e) {
+      WA.dictation.active = false;
+      WA.dictation.recognition = null;
+      if (e && (e.error === 'no-speech' || e.error === 'aborted')) {
+        finish();
+        return;
+      }
+      WA.toast(L('语音识别没有成功：', 'Voice recognition failed: ') + ((e && e.error) || ''), 'warn');
+      refreshPreserveScroll();
     };
+    rec.onend = finish;
+
     try { rec.start(); } catch (err) {
       WA.dictation.active = false;
       WA.toast(L('无法启动语音输入，请直接打字。', 'Could not start voice input. Please type.'), 'warn');
@@ -1539,7 +1580,7 @@
     const file = input.files && input.files[0];
     if (!file) return;
     if (!WA.state.profile.recordsConsent) {
-      WA.toast(L('请先勾选“我同意把照片保存在本机”，再上传病历照片。', 'Please tick “I agree to keep the photos on this device” before uploading.'), 'warn', 3600);
+      WA.toast(L('请先勾选“我同意把照片保存在本机”，再选择病历照片。', 'Please tick “I agree to keep the photos on this device” first.'), 'warn', 3600);
       input.value = '';
       return;
     }
@@ -1553,7 +1594,7 @@
       input.value = '';
       WA.save();
       refreshPreserveScroll();
-      WA.toast(L('照片已保存在本机。上传病历是自愿的，可随时删除。', 'Photo saved on this device. Uploading is optional and you can delete it anytime.'), 'success');
+      WA.toast(L('照片已保存在本机。是否添加由你决定，可随时删除。', 'Photo saved on this device. Adding it is optional and you can delete it anytime.'), 'success');
     }).catch(function () {
       WA.toast(L('图片读取失败，或文件太大。换一张试试。', 'Could not read the image, or it is too large. Try another.'), 'error');
     });
@@ -1608,13 +1649,13 @@
     const c = r.condition || WA.CONDITIONS[r.conditionId];
     const pattern = WA.PATTERNS[r.patternId];
     const lines = [
-      L('胃安 / TummyBuddy · 自测结果', 'TummyBuddy · Check result'),
+      L('胃安 / Weisafety · 判断结果', 'Weisafety · Check result'),
       WA.formatDate(r.createdAt),
       '',
       L('优先科室：', 'Priority clinic: ') + tx(c.dept),
       L('建议节奏：', 'Timing: ') + (r.urgency === 'red' ? L('立即处理', 'Immediate') : r.urgency === 'amber' ? L('尽快就医', 'Soon') : L('观察并复查', 'Observe and review')),
       '',
-      L('最值得关注：', 'Most important to check: ') + tx(c.name),
+      L('优先排查的方向：', 'Direction to check first: ') + tx(c.name),
       tx(c.short),
       '',
       L('为什么：', 'Why: '),
@@ -1636,7 +1677,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = (WA.lang() === 'en' ? 'tummybuddy-result-' : '胃安-结果-') + new Date().toISOString().slice(0, 10) + '.txt';
+    a.download = (WA.lang() === 'en' ? 'wei-safety-result-' : '胃安-结果-') + new Date().toISOString().slice(0, 10) + '.txt';
     document.body.appendChild(a);
     a.click();
     a.remove();

@@ -1,4 +1,4 @@
-/* 胃安 / TummyBuddy — 页面模板 */
+/* 胃安 / Weisafety — 页面模板 */
 (function () {
   'use strict';
   const WA = window.WA;
@@ -84,19 +84,18 @@
       '</div>' +
       '<div class="gate-hero">' +
         '<div class="gate-mascot">' + WA.mascot(150) + '</div>' +
-        '<p class="gate-kicker">A calmer way to check your stomach</p>' +
-        '<h1>' + L('先选一种语言', 'Choose your language') + '</h1>' +
-        '<p class="gate-lead">' + L('选好后，整页只显示一种语言，不挤、不绕。', 'One language only after you choose. No clutter, no mixed-up words.') + '</p>' +
+        '<h1>' + L('选择界面语言', 'Choose your language') + '</h1>' +
+        '<p class="gate-lead">' + L('选好后，整页只显示一种语言。', 'Once you choose, the whole page uses one language.') + '</p>' +
       '</div>' +
       '<div class="gate-options">' +
         '<button type="button" class="gate-option" data-action="set-lang" data-lang="zh">' +
           '<span class="gate-option-main">中文</span>' +
-          '<span class="gate-option-sub">用中文开始 · 约 1 分钟设置</span>' +
+          '<span class="gate-option-sub">用中文开始</span>' +
           '<span class="gate-option-arrow">' + icon('arrow') + '</span>' +
         '</button>' +
         '<button type="button" class="gate-option gate-option-en" data-action="set-lang" data-lang="en">' +
           '<span class="gate-option-main">English</span>' +
-          '<span class="gate-option-sub">Continue in English · about 1 minute</span>' +
+          '<span class="gate-option-sub">Continue in English</span>' +
           '<span class="gate-option-arrow">' + icon('arrow') + '</span>' +
         '</button>' +
       '</div>' +
@@ -165,8 +164,8 @@
 
     const locationCard = '<div class="setup-card">' +
       '<div class="setup-step">' + L('第 1 步 / 共 3 步', 'Step 1 of 3') + '</div>' +
-      '<h1>' + L('先打开实时定位。', 'Turn on live location first.') + '</h1>' +
-      '<p class="setup-lead">' + L('急救时，急救人员必须先知道你在哪。现在开，别等疼得说不出话。', 'In an emergency, responders must know where you are. Do it now — not when you are in too much pain to speak.') + '</p>' +
+      '<h1>' + L('记录一次位置。', 'Save your location once.') + '</h1>' +
+      '<p class="setup-lead">' + L('急救电话接通后，调度员通常第一句会问地址。你可以现在记录一次位置，也可以手动填写；不授权也能继续。位置只在急救页打开时更新，离开后停止。', 'The dispatcher usually asks for your address first. You can save a location now or enter it manually — the tool works without permission. Location updates only while the emergency page is open, and stops when you leave it.') + '</p>' +
       '<div class="setup-status ' + statusClass + '">' +
         icon(statusIcon) +
         '<div><strong>' + statusStrong + '</strong>' +
@@ -196,13 +195,13 @@
     '</div>';
 
     const consentCard = '<div class="setup-card">' +
-      '<div class="setup-step">' + L('第 2 步 / 共 3 步 · 先读这 20 秒', 'Step 2 of 3 · read this first') + '</div>' +
-      '<h1>' + L('先看清楚：这不是诊断。', 'Read this first: this is not a diagnosis.') + '</h1>' +
-      '<p class="setup-lead">' + L('胃安只做两件事：帮你先排危险信号，再给就医方向。它不能代替医生，也不能开药。', 'TummyBuddy does two things: it screens for danger first, then points you toward the right care. It cannot replace a doctor or prescribe medicine.') + '</p>' +
+      '<div class="setup-step">' + L('第 2 步 / 共 3 步', 'Step 2 of 3') + '</div>' +
+      '<h1>' + L('先说明：这不是诊断。', 'First, this is not a diagnosis.') + '</h1>' +
+      '<p class="setup-lead">' + L('胃安先检查危险信号，再给出就医方向。它不能代替医生，也不能开药。', 'Weisafety screens for danger signs, then points toward care. It cannot replace a doctor or prescribe medicine.') + '</p>' +
       '<ul class="consent-list">' +
         '<li>' + icon('shield') + '<div><strong>' + L('不是医疗器械，不构成诊断、处方或治疗建议。', 'Not a medical device. It does not diagnose, prescribe or treat.') + '</strong><span>' + L('最终判断以医生面诊、检查和处方为准。', 'A doctor’s assessment, tests and prescription always come first.') + '</span></div></li>' +
         '<li>' + icon('phone') + '<div><strong>' + L('出现危险信号，先拨打 120。', 'If there are danger signs, call 120 first.') + '</strong><span>' + L('剧烈腹痛、呕血 / 黑便、胸痛大汗、晕厥、孕期腹痛出血，不要在这里等结果。', 'Severe belly pain, vomiting blood / black stools, chest pain with sweating, fainting, or pregnancy with pain or bleeding: do not wait for a result here.') + '</span></div></li>' +
-        '<li>' + icon('lock') + '<div><strong>' + L('资料只保存在本机浏览器。', 'Your data stays in this browser.') + '</strong><span>' + L('病历照片是否上传由你决定，可随时删除。清除浏览器数据会一并清除。', 'Uploading record photos is your choice, and you can delete them anytime. Clearing browser data removes everything.') + '</span></div></li>' +
+        '<li>' + icon('lock') + '<div><strong>' + L('资料只保存在本机浏览器。', 'Your data stays in this browser.') + '</strong><span>' + L('病历照片也只存本机，不会上传，可随时删除。清除浏览器数据会一并清除。位置坐标例外：为换成省 / 市 / 区 / 街道，会发送给地图服务，详见关于页。', 'Record photos also stay on this device, are never uploaded, and can be deleted anytime. Clearing browser data removes them. One exception: coordinates go to mapping services to resolve a region — see About.') + '</span></div></li>' +
       '</ul>' +
       '<label class="consent-check">' +
         '<input type="checkbox" id="consent-check" data-action="toggle-consent" ' + (WA.state.consent ? 'checked' : '') + '>' +
@@ -225,13 +224,98 @@
         visual +
         (step === 0 ? locationCard : consentCard) +
       '</div>' +
-      '<footer class="setup-footer">' + L('胃安 · 先分清急、重、缓，再决定下一步。', 'TummyBuddy · sort urgent, serious or slow — then decide the next step.') + '</footer>' +
+      '<footer class="setup-footer">' + L('胃安 · 先判断要不要就医，再决定去哪一科。', 'Weisafety · decide whether to seek care, then where.') + '</footer>' +
     '</div>';
   };
 
   /* =========================================================
      首页
      ========================================================= */
+  function pathEntries() {
+    return '<section class="entries" id="entries">' +
+      '' +
+      '<div class="entry-grid">' +
+        '<button type="button" class="entry entry-danger" data-action="start-emergency">' +
+          '<span class="entry-top"><span class="entry-index">01</span><span class="entry-badge">' + L('现在', 'NOW') + '</span></span>' +
+          '<span class="entry-icon">' + icon('siren') + '</span>' +
+          '<span class="entry-title">' + L('有危险信号', 'There are danger signs') + '</span>' +
+          '<span class="entry-desc">' + L('剧烈腹痛 · 呕血 / 黑便 · 胸痛大汗 · 晕厥', 'Severe pain · vomiting blood / black stools · chest pain with sweat · fainting') + '</span>' +
+          '<span class="entry-foot"><span>' + L('进入急救页', 'Open emergency page') + '</span>' + icon('arrow') + '</span>' +
+        '</button>' +
+        '<button type="button" class="entry entry-warm" data-action="start-moderate">' +
+          '<span class="entry-top"><span class="entry-index">02</span><span class="entry-badge">' + L('今天', 'TODAY') + '</span></span>' +
+          '<span class="entry-icon">' + icon('pulse') + '</span>' +
+          '<span class="entry-title">' + L('很难受，想知道看哪科', 'Very uncomfortable — which clinic?') + '</span>' +
+          '<span class="entry-desc">' + L('反酸灼痛 · 右上腹痛 · 恶心呕吐 · 胸闷', 'Burning / reflux · right-upper pain · nausea / vomiting · chest pressure') + '</span>' +
+          '<span class="entry-foot"><span>' + L('选择症状', 'Choose symptoms') + '</span>' + icon('arrow') + '</span>' +
+        '</button>' +
+        '<button type="button" class="entry entry-calm" data-action="start-mild">' +
+          '<span class="entry-top"><span class="entry-index">03</span><span class="entry-badge">' + L('记录', 'RECORD') + '</span></span>' +
+          '<span class="entry-icon">' + icon('leaf') + '</span>' +
+          '<span class="entry-title">' + L('反复不适，想整理清楚', 'Recurring trouble — get it documented') + '</span>' +
+          '<span class="entry-desc">' + L('反复胀痛 · 早饱 · 打嗝 · 想顺便学养胃', 'Recurring bloating · early fullness · belching · TCM + nutrition') + '</span>' +
+          '<span class="entry-foot"><span>' + L('开始记录', 'Start a record') + '</span>' + icon('arrow') + '</span>' +
+        '</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  S.triage = function () {
+    return '<div class="page triage-page">' +
+      '<header class="triage-head">' +
+        '<button type="button" class="back-link" data-action="home">' + icon('back') + L('回首页', 'Home') + '</button>' +
+        kicker(L('开始判断', 'START')) +
+        '<h1>' + L('先看有没有危险信号', 'First, check for danger signs') + '</h1>' +
+        '<p>' + L('不确定选哪个？选“今天很难受，想知道看哪科”，它会先帮你排除危险信号。选错可以随时返回。', 'Not sure? Choose “Very uncomfortable today” — it screens for danger signs first. You can go back any time.') + '</p>' +
+      '</header>' +
+      pathEntries() +
+      safetyStrip(L('如果现在就有剧烈腹痛、呕血黑便、胸痛大汗或晕厥，不要选，直接拨打 120。', 'If you have severe pain, vomiting blood or black stools, chest pain with sweating, or fainting right now, do not choose — call 120.')) +
+    '</div>';
+  };
+
+  S.history = function () {
+    let list = WA.history.read();
+    if (!list.length && WA.state.demo) {
+      const demoRes = WA.state.result || (WA.analysis && WA.analysis.buildMildResult ? WA.analysis.buildMildResult() : null);
+      list = [
+        { id: 'demo1', ts: Date.now() - 86400000 * 2, result: demoRes },
+        { id: 'demo2', ts: Date.now() - 86400000 * 9, result: demoRes }
+      ].filter(function (x) { return !!x.result; });
+    }
+    const rows = list.map(function (item) {
+      const r = item.result || {};
+      const c = r.condition || WA.CONDITIONS[r.conditionId] || {};
+      const u = urgencyMeta(r.urgency);
+      const dept = c.dept ? tx(c.dept) : '';
+      return '<article class="hist-card tone-' + u.tone + '">' +
+        '<div class="hist-top"><span class="hist-date">' + WA.formatDate(item.ts) + ' · ' + WA.formatTime(item.ts) + '</span>' +
+        '<span class="hist-pill">' + u.label + '</span></div>' +
+        '<h3>' + (c.name ? tx(c.name) : L('未命名结果', 'Result')) + '</h3>' +
+        '<div class="hist-meta"><span>' + (r.kind === 'mild' ? L('详细记录', 'Detailed record') : L('快速排查', 'Focused check')) + '</span>' +
+        (dept ? '<span>' + dept + '</span>' : '') +
+        (r.severity ? '<span>' + L('疼痛 ', 'Pain ') + r.severity + '/10</span>' : '') + '</div>' +
+        (r.reasons && r.reasons.length ? '<p class="hist-reasons">' + r.reasons.slice(0, 4).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' : '') +
+        '<div class="hist-actions">' +
+          '<button type="button" class="btn btn-ghost btn-small" data-action="view-history" data-id="' + item.id + '">' + L('查看结果', 'Open') + '</button>' +
+          '<button type="button" class="text-link small" data-action="delete-history" data-id="' + item.id + '">' + L('删除', 'Delete') + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    return '<div class="page history-page">' +
+      '<header class="triage-head">' +
+        '<button type="button" class="back-link" data-action="home">' + icon('back') + L('回首页', 'Home') + '</button>' +
+        kicker(L('本机记录', 'ON THIS DEVICE')) +
+        '<h1>' + L('历史检查记录', 'Past checks') + '</h1>' +
+        '<p>' + L('结果只保存在这台设备的浏览器里，不会上传。换设备、清缓存或无痕模式会看不到。', 'Saved only in this browser on this device. Not uploaded. Clearing data or switching devices will lose them.') + '</p>' +
+      '</header>' +
+      (list.length ? ('<div class="hist-toolbar"><span>' + L('共 ' + list.length + ' 次', list.length + ' in total') + '</span>' +
+        '<button type="button" class="text-link small" data-action="clear-history">' + L('清空全部', 'Clear all') + '</button></div>' + rows) :
+        emptyState(L('还没有历史记录。完成一次判断后，结果会自动保存在这里。', 'No past checks yet. After one check, the result is saved here automatically.')) +
+        '<div class="flow-actions"><button type="button" class="btn btn-primary" data-action="triage">' + L('去测一次', 'Start a check') + icon('arrow') + '</button></div>') +
+    '</div>';
+  };
+
   S.home = function () {
     const p = WA.state.profile;
     const comp = WA.profileCompletion();
@@ -242,73 +326,46 @@
 
     const locationBar = '<button type="button" class="home-location ' + (located ? 'is-on' : 'is-off') + '" data-action="open-location">' +
       '<span class="status-dot"></span>' +
-      '<span class="home-location-copy"><strong>' + (located ? L('实时定位已开启', 'Live location is on') : L('实时定位未开启', 'Live location is off')) + '</strong>' +
-      '<small>' + (located ? esc(WA.regionText(loc) || loc.address || WA.coordText(loc)) + ' · ' + WA.timeAgo(loc.updatedAt) : L('急救时，120 无法自动获取你的位置。现在开启。', 'In an emergency, 120 will not get your location automatically. Turn it on now.')) + '</small></span>' +
+      '<span class="home-location-copy"><strong>' + (located ? L('位置已记录', 'Location saved') : L('位置未记录', 'No location saved')) + '</strong>' +
+      '<small>' + (located ? esc(WA.regionText(loc) || loc.address || WA.coordText(loc)) + ' · ' + WA.timeAgo(loc.updatedAt) : L('没有位置也能拨 120，接通后请直接说清地址。', 'You can call 120 without a saved location — just say the address clearly.')) + '</small></span>' +
       '<span class="home-location-action">' + (located ? L('管理', 'Manage') : L('去开启', 'Turn on')) + icon('chevron') + '</span>' +
     '</button>';
 
     const hero = '<section class="home-hero">' +
       '<div class="hero-copy">' +
-        kicker(L('胃部健康自测 · 30 秒先分清', 'STOMACH HEALTH CHECK · 30-SECOND TRIAGE')) +
-        '<h1 class="hero-title">' + L('胃部健康自测', 'Stomach Health Check') + '</h1>' +
-        '<p class="hero-sub">' + L('先分清急、重、缓，再决定下一步。', 'Sort urgent, serious or slow — before you guess.') + '</p>' +
-        '<p class="hero-lead">' + L('接下来 30 秒：看 5 个危险信号，选一条适合现在的路径，然后拿到科室、检查和时间建议。', 'In the next 30 seconds: check 5 danger signs, choose the path that fits you now, and get a department, tests and a timeframe.') + '</p>' +
+        kicker(L('胃部不适 · 就医参考', 'STOMACH SYMPTOMS · CARE GUIDE')) +
+        '<h1 class="hero-title">' + L('先判断要不要就医', 'Should you seek care?') + '</h1>' +
+        '<p class="hero-sub">' + L('从危险信号，到科室和时间安排。', 'From danger signs to the right clinic.') + '</p>' +
+        '<p class="hero-lead">' + L('回答一组问题，得到三件事：现在是否属于急症、该今天还是这周就医、挂哪个科。工具不做诊断，也不推荐用药。', 'Answer a set of questions to get three things: whether this needs emergency care now, whether to go today or this week, and which clinic to book. It does not diagnose or recommend medicines.') + '</p>' +
         '<div class="hero-actions">' +
-          '<button type="button" class="btn btn-primary btn-large" data-action="scroll-entries">' + L('开始自测', 'Start the check') + icon('arrow') + '</button>' +
-          '<button type="button" class="text-link" data-action="nav" data-nav="about">' + L('先看 40 秒说明', 'Read the 40-second guide') + '</button>' +
+          '<button type="button" class="btn btn-primary btn-large" data-action="triage">' + L('开始判断', 'Start the check') + icon('arrow') + '</button>' +
+          '<button type="button" class="text-link" data-action="nav" data-nav="about">' + L('它是怎么判断的', 'How it decides') + '</button>' +
         '</div>' +
-        '<div class="hero-meta"><span>' + icon('clock') + L('急 1 分钟 · 重 3 分钟 · 缓 6–8 分钟', 'Urgent 1 min · Serious 3 min · Slow 6–8 min') + '</span><span>' + icon('shield') + L('不抽血 · 不拍片 · 不上传', 'No blood test · No scan · No upload') + '</span></div>' +
+        '<div class="hero-meta"><span>' + icon('alert') + L('8 条危险信号', '8 danger signs') + '</span><span>' + icon('shield') + L('不抽血 · 不拍片 · 档案存本机', 'No blood test · No scan · file stays local') + '</span></div>' +
       '</div>' +
       '<div class="hero-visual">' +
         '<div class="hero-card">' +
-          '<div class="hero-card-top"><span class="live-dot"></span><span>' + L('小安在线', 'An is here') + '</span><span class="hero-card-code">' + L('胃 / 01', 'STOMACH / 01') + '</span></div>' +
+          '<div class="hero-card-top"><span class="live-dot"></span><span>' + L('使用前请读', 'Read first') + '</span><span class="hero-card-code">' + L('说明', 'Guide') + '</span></div>' +
           '<div class="hero-mascot">' + WA.mascot(176) + '</div>' +
-          '<div class="hero-bubble">' + L('“先别急着吃药。把急、重、缓分清，比猜病名有用。”', '“Don’t reach for medicine yet. Sorting urgent, serious and slow is more useful than guessing a disease name.”') + '</div>' +
-          '<div class="hero-card-foot"><span>' + icon('pin') + esc(located ? (WA.regionText(loc) || loc.address || WA.coordText(loc)) : L('定位未开启', 'Location off')) + '</span><span class="hero-card-status ' + (comp.score >= 60 ? 'is-ready' : '') + '">' + L('急救卡 ', 'Emergency card ') + comp.score + '%</span></div>' +
+          '<div class="hero-bubble">' + L('“先别急着吃药。把危险信号看清，比猜病名有用。”', '“Don’t reach for medicine yet. Checking for danger signs is more useful than guessing a disease name.”') + '</div>' +
+          '<div class="hero-card-foot"><span>' + icon('pin') + esc(located ? (WA.regionText(loc) || loc.address || WA.coordText(loc)) : L('定位未记录', 'No location')) + '</span><span class="hero-card-status ' + (comp.score >= 60 ? 'is-ready' : '') + '">' + L('急救卡 ', 'Emergency card ') + comp.score + '%</span></div>' +
         '</div>' +
       '</div>' +
     '</section>';
 
     const explainer = '<section class="thirty-card">' +
-      '<div class="thirty-head"><span class="thirty-num">30<small>s</small></span><div><strong>' + L('接下来 30 秒，你会做什么', 'What you will do in the next 30 seconds') + '</strong><p>' + L('不是做完全部问卷，而是先找到“现在最该走的那条路”。', 'Not the whole questionnaire — first find the path you should take right now.') + '</p></div></div>' +
+      '<div class="thirty-head"><span class="thirty-num">3<small>步</small></span><div><strong>' + L('开始判断后，会发生什么', 'What happens after you start') + '</strong><p>' + L('先看危险信号，再选最接近的情况，最后拿到就医方向。', 'Check danger signs, pick the closest situation, then get a care direction.') + '</p></div></div>' +
       '<div class="thirty-steps">' +
-        '<div class="thirty-step"><span>01</span><strong>' + L('看信号', 'Check signs') + '</strong><p>' + L('5 个必须马上处理的危险信号。', '5 danger signs that cannot wait.') + '</p><small>10s</small></div>' +
-        '<div class="thirty-step"><span>02</span><strong>' + L('选路径', 'Choose a path') + '</strong><p>' + L('急、重、缓，三种不同节奏。', 'Urgent, serious or slow — three different paces.') + '</p><small>10s</small></div>' +
-        '<div class="thirty-step"><span>03</span><strong>' + L('拿建议', 'Get a next step') + '</strong><p>' + L('看哪科、查什么、多久复查。', 'Which clinic, which tests, when to review.') + '</p><small>10s</small></div>' +
+        '<div class="thirty-step"><span>01</span><strong>' + L('看信号', 'Check signs') + '</strong><p>' + L('8 条需要立即处理的危险信号。', '8 danger signs that cannot wait.') + '</p></div>' +
+        '<div class="thirty-step"><span>02</span><strong>' + L('选情况', 'Pick a situation') + '</strong><p>' + L('选最接近你现在的情况。', 'Pick what fits you best right now.') + '</p></div>' +
+        '<div class="thirty-step"><span>03</span><strong>' + L('看方向', 'Get a direction') + '</strong><p>' + L('优先科室、可能要做的检查、要问医生的问题。', 'Priority clinic, tests to discuss, questions to ask.') + '</p></div>' +
       '</div>' +
-      '<div class="thirty-dims"><span>' + L('测评维度', 'What we look at') + '</span><span>' + L('症状', 'Symptoms') + '</span><span>' + L('病史与用药', 'History & medicines') + '</span><span>' + L('饮食与情绪', 'Food & mood') + '</span><span>' + L('舌象（可选）', 'Tongue (optional)') + '</span></div>' +
-    '</section>';
-
-    const entries = '<section class="entries" id="entries">' +
-      '<div class="entries-head"><div>' + kicker(L('现在，选一条路', 'NOW CHOOSE A PATH')) + '<h2>' + L('你现在的“急”，是哪一种？', 'Which kind of “urgent” are you?') + '</h2></div><p>' + L('不确定就选“重”，我们会先帮你排危险信号。', 'Not sure? Choose “Serious”. We will screen for danger first.') + '</p></div>' +
-      '<div class="entry-grid">' +
-        '<button type="button" class="entry entry-danger" data-action="start-emergency">' +
-          '<span class="entry-top"><span class="entry-index">01</span><span class="entry-badge">' + L('急', 'URGENT') + '</span><span class="entry-time">' + icon('clock') + L('1 分钟', '1 min') + '</span></span>' +
-          '<span class="entry-icon">' + icon('siren') + '</span>' +
-          '<span class="entry-title">' + L('现在就很危险', 'Something may be dangerously wrong') + '</span>' +
-          '<span class="entry-desc">' + L('剧烈腹痛 · 呕血 / 黑便 · 胸痛大汗 · 晕厥', 'Severe pain · vomiting blood / black stools · chest pain with sweat · fainting') + '</span>' +
-          '<span class="entry-foot"><span>' + L('进入危急检测', 'Start emergency check') + '</span>' + icon('arrow') + '</span>' +
-        '</button>' +
-        '<button type="button" class="entry entry-warm" data-action="start-moderate">' +
-          '<span class="entry-top"><span class="entry-index">02</span><span class="entry-badge">' + L('重', 'SERIOUS') + '</span><span class="entry-time">' + icon('clock') + L('3 分钟', '3 min') + '</span></span>' +
-          '<span class="entry-icon">' + icon('pulse') + '</span>' +
-          '<span class="entry-title">' + L('很难受，想知道看哪科', 'Very uncomfortable — which clinic?') + '</span>' +
-          '<span class="entry-desc">' + L('反酸灼痛 · 右上腹痛 · 恶心呕吐 · 胸闷', 'Burning / reflux · right-upper pain · nausea / vomiting · chest pressure') + '</span>' +
-          '<span class="entry-foot"><span>' + L('选择症状', 'Choose symptoms') + '</span>' + icon('arrow') + '</span>' +
-        '</button>' +
-        '<button type="button" class="entry entry-calm" data-action="start-mild">' +
-          '<span class="entry-top"><span class="entry-index">03</span><span class="entry-badge">' + L('缓', 'SLOW') + '</span><span class="entry-time">' + icon('clock') + L('6–8 分钟', '6–8 min') + '</span></span>' +
-          '<span class="entry-icon">' + icon('leaf') + '</span>' +
-          '<span class="entry-title">' + L('不着急，想系统查一查', 'Not urgent — a full review') + '</span>' +
-          '<span class="entry-desc">' + L('反复胀痛 · 早饱 · 打嗝 · 想顺便学养胃', 'Recurring bloating · early fullness · belching · TCM + nutrition') + '</span>' +
-          '<span class="entry-foot"><span>' + L('开始全面测评', 'Start full check') + '</span>' + icon('arrow') + '</span>' +
-        '</button>' +
-      '</div>' +
+      '<div class="thirty-dims"><span>' + L('记录范围', 'What we record') + '</span><span>' + L('症状', 'Symptoms') + '</span><span>' + L('病史与用药', 'History & medicines') + '</span><span>' + L('饮食与情绪', 'Food & mood') + '</span><span>' + L('舌象（可选）', 'Tongue (optional)') + '</span></div>' +
     '</section>';
 
     const quick = '<section class="quick-grid">' +
       '<button type="button" class="quick-card" data-action="open-emergency-card">' +
-        '<span class="quick-icon">' + icon('shield') + '</span><span><strong>' + L('急救卡', 'Emergency card') + '</strong><small>' + L('完整度 ', 'Ready ') + comp.score + '% · ' + L('昏迷时给医生看', 'show it when you cannot speak') + '</small></span>' + icon('chevron') +
+        '<span class="quick-icon">' + icon('shield') + '</span><span><strong>' + L('急救卡', 'Emergency card') + '</strong><small>' + L('完整度 ', 'Ready ') + comp.score + '% · ' + L('急救时给医生看', 'show it when you need help') + '</small></span>' + icon('chevron') +
       '</button>' +
       '<button type="button" class="quick-card' + (hasContact ? '' : ' is-warning') + '" data-action="nav" data-nav="profile">' +
         '<span class="quick-icon">' + icon('user') + '</span><span><strong>' + L('我的档案', 'My file') + '</strong><small>' + (hasContact ? L('联系人已填写', 'Emergency contact is set') : L('缺紧急联系人，现在补', 'No emergency contact yet')) + '</small></span>' + icon('chevron') +
@@ -316,19 +373,22 @@
       '<button type="button" class="quick-card" data-action="nav" data-nav="learn">' +
         '<span class="quick-icon">' + icon('book') + '</span><span><strong>' + L('养胃小课', 'Stomach school') + '</strong><small>' + L('吃、睡、情绪、中医', 'Food, sleep, mood, TCM') + '</small></span>' + icon('chevron') +
       '</button>' +
+      '<button type="button" class="quick-card" data-action="nav" data-nav="history">' +
+        '<span class="quick-icon">' + icon('clock') + '</span><span><strong>' + L('历史检查记录', 'Past results') + '</strong><small>' + (WA.history.count() ? L('已保存 ' + WA.history.count() + ' 次，可回看', WA.history.count() + ' saved — review any time') : L('还没有记录，测完会自动保存', 'No records yet — saved after each check')) + '</small></span>' + icon('chevron') +
+      '</button>' +
     '</section>';
 
     const disclaimer = '<div class="home-disclaimer">' +
       '<div class="disclaimer-mark">' + icon('alert') + '</div>' +
-      '<div><strong>' + L('小安温馨提醒', 'A note from An') + '</strong><p>' + L('本测评仅供参考，不能代替医疗诊断或医生处方。若你出现剧烈腹痛、呕血、黑便、胸痛大汗、晕厥，请立即拨打 120。', 'This check is for reference only. It is not a diagnosis or a prescription. If you have severe belly pain, vomiting blood, black stools, chest pain with sweating, or fainting, call 120 now.') + '</p></div>' +
+      '<div><strong>' + L('使用前请知悉', 'Before you start') + '</strong><p>' + L('本测评仅供参考，不能代替医疗诊断或医生处方。若你出现剧烈腹痛、呕血、黑便、胸痛大汗、晕厥，请立即拨打 120。', 'This check is for reference only. It is not a diagnosis or a prescription. If you have severe belly pain, vomiting blood, black stools, chest pain with sweating, or fainting, call 120 now.') + '</p></div>' +
     '</div>';
 
     const footer = '<footer class="home-footer">' +
-      '<span>' + L('胃安 · 只做胃部不适的分诊与健康教育', 'TummyBuddy · triage and health education for stomach symptoms') + '</span>' +
+      '<span>' + L('胃安 · Weisafety · 健康教育与就医方向参考', 'Weisafety · health education and care direction') + '</span>' +
       '<span>' + L('中国大陆急救 120 · 香港/澳门 999 · 台湾 119', 'Mainland China 120 · Hong Kong/Macau 999 · Taiwan 119') + '</span>' +
     '</footer>';
 
-    return '<div class="home-page">' + locationBar + hero + explainer + entries + quick + disclaimer + footer + '</div>';
+    return '<div class="home-page">' + locationBar + hero + explainer + quick + disclaimer + footer + '</div>';
   };
 
   /* =========================================================
@@ -358,7 +418,7 @@
 
     const banner = onboarding ? '<div class="onboarding-banner">' +
       '<div class="onboarding-step">' + L('第 3 步 / 共 3 步', 'Step 3 of 3') + '</div>' +
-      '<h2>' + L('花 1 分钟，把“说不出口”的信息先存好。', 'One minute now, so the key facts are ready when you cannot speak.') + '</h2>' +
+      '<h2>' + L('先把急救时需要的信息存好。', 'Save the facts medics may need.') + '</h2>' +
       '<p>' + L('昏迷时，医生需要知道你的年龄、病史、用药、过敏和联系人。至少填年龄、性别；紧急联系人强烈建议填写。病历照片可选，不上传也能用。', 'If you cannot speak, medics need your age, history, medicines, allergies and contact. Age and sex are required; an emergency contact is strongly recommended. Record photos are optional.') + '</p>' +
     '</div>' : '';
 
@@ -378,9 +438,15 @@
         '<div><small>' + L('慢病', 'Conditions') + '</small><span>' + (WA.conditionLabels().join('、') || L('未填写', 'Not set')) + '</span></div>' +
         '<div><small>' + L('用药', 'Medicines') + '</small><span>' + esc(medText) + (WA.medLabels().length > 3 ? '…' : '') + '</span></div>' +
         '<div><small>' + L('过敏', 'Allergies') + '</small><span>' + (p.allergies ? esc(p.allergies) : (p.noAllergies ? L('无已知过敏', 'No known allergies') : L('未填写', 'Not set'))) + '</span></div>' +
+        '<div><small>' + L('血型', 'Blood type') + '</small><span>' + (p.bloodType && p.bloodType !== '不清楚' ? esc(p.bloodType) : L('未填写', 'Not set')) + '</span></div>' +
         '<div><small>' + L('紧急联系人', 'Emergency contact') + '</small><span>' + (p.contactName ? esc(p.contactName) + ' · ' + esc(p.contactPhone || '') : L('未填写', 'Not set')) + '</span></div>' +
       '</div>' +
       '<div class="ep-foot"><span>' + icon('pin') + esc(WA.locationText()) + '</span><span>' + L('更新 ', 'Updated ') + WA.formatTime(Date.now()) + '</span></div>' +
+      '<button type="button" class="ep-history" data-action="open-history">' + icon('clock') +
+        '<span>' + L('历史检查记录', 'Past results') + '</span>' +
+        '<small>' + (WA.history.count() ? L('已保存 ' + WA.history.count() + ' 次', WA.history.count() + ' saved') : L('查看', 'Open')) + '</small>' +
+        icon('chevron') +
+      '</button>' +
     '</section>';
 
     const basic = '<section class="form-card" id="profile-basic">' +
@@ -413,12 +479,12 @@
           '<div class="mini-chips">' + [['thin', L('偏瘦', 'Thin')], ['normal', L('中等', 'Average')], ['overweight', L('偏胖', 'Overweight')], ['obese', L('肥胖', 'Obese')], ['unsure', L('不确定', 'Not sure')]].map(function (x) {
             return '<button type="button" class="mini-chip' + (p.bodyType === x[0] ? ' is-active' : '') + '" data-profile-single="bodyType" data-value="' + x[0] + '">' + x[1] + '</button>';
           }).join('') + '</div>') +
-        inputRow(L('血型', 'Blood type'), L('选填', 'Optional'),
-          '<div class="mini-chips">' + ['A', 'B', 'AB', 'O', '不清楚'].map(function (x) {
+        inputRow(L('血型（含 Rh）', 'Blood type (incl. Rh)'), L('选填 · Rh 阴性（熊猫血）选带 − 的选项', 'Optional · choose a − option for Rh-negative'),
+          '<div class="mini-chips blood-chips">' + ['A+', 'A−', 'B+', 'B−', 'AB+', 'AB−', 'O+', 'O−', '不清楚'].map(function (x) {
             return '<button type="button" class="mini-chip' + (p.bloodType === x ? ' is-active' : '') + '" data-profile-single="bloodType" data-value="' + x + '">' + (x === '不清楚' ? L('不清楚', 'Not sure') : x) + '</button>';
           }).join('') + '</div>') +
       '</div>' +
-      inputRow(L('平时常见的胃部症状', 'Usual stomach symptoms'), L('可多选 · 开始自测时会自动带上，可修改', 'Multi-select · pre-filled in the full check, editable'),
+      inputRow(L('平时常见的胃部症状', 'Usual stomach symptoms'), L('可多选 · 开始判断时会自动带上，可修改', 'Multi-select · pre-filled in the full check, editable'),
         '<div class="chip-grid">' + [
           ['reflux', L('反酸 / 烧心', 'Reflux / heartburn')],
           ['belch', L('打嗝 / 嗳气', 'Belching')],
@@ -473,7 +539,7 @@
     '</section>';
 
     const recordsCard = '<section class="form-card" id="profile-records">' +
-      '<div class="form-head"><span class="form-num">05</span><div><h2>' + L('病历 / 处方 / 检查报告', 'Records, prescriptions & reports') + '</h2><p>' + L('可选。上传后，急救或就诊时可以直接出示。', 'Optional. Show them in an emergency or at the clinic.') + '</p></div><span class="form-flag soft">' + L('自愿上传', 'Your choice') + '</span></div>' +
+      '<div class="form-head"><span class="form-num">05</span><div><h2>' + L('病历 / 处方 / 检查报告', 'Records, prescriptions & reports') + '</h2><p>' + L('可选。照片只存本机，急救或就诊时可以直接出示。', 'Optional. Photos stay on this device and can be shown in an emergency or at the clinic.') + '</p></div><span class="form-flag soft">' + L('仅存本机', 'On this device') + '</span></div>' +
       '<label class="consent-check small"><input type="checkbox" data-profile-check="recordsConsent" ' + (p.recordsConsent ? 'checked' : '') + '><span class="consent-box">' + icon('check') + '</span><span>' + L('我同意把照片保存在本机，用于就医时出示。', 'I agree to keep the photos on this device to show a doctor.') + '</span></label>' +
       '<div class="record-grid">' +
         records.map(function (r, i) {
@@ -487,8 +553,8 @@
       '</div>' : '') +
       (records.length === 0 ? '<p class="micro-note record-empty">' + L('还没有照片。拍照或从相册选择后，会显示在这里。', 'No photos yet. Take one or choose from the gallery and it will appear here.') + '</p>' : '') +
       '<div class="record-actions">' +
-        '<button type="button" class="btn btn-ghost btn-small" data-action="demo-ocr">' + icon('search') + L('用示例报告体验智能识别', 'Try smart recognition with a sample') + '</button>' +
-        '<span class="micro-note">' + L('OCR 为演示；真实照片不会上传，也不会自动诊断。', 'OCR is a demo. Real photos are never uploaded or auto-diagnosed.') + '</span>' +
+        '<button type="button" class="btn btn-ghost btn-small" data-action="demo-ocr">' + icon('search') + L('用示例报告体验自动填写（演示）', 'Try auto-fill with a sample report (demo)') + '</button>' +
+        '<span class="micro-note">' + L('示例是固定内容，不是 AI 识别；真实照片不会上传，也不会自动诊断。', 'The sample is fixed text, not AI recognition. Real photos are never uploaded or auto-diagnosed.') + '</span>' +
       '</div>' +
       '<p class="micro-note">' + L('照片只保存在浏览器本地，不会上传到服务器。清除浏览器数据会一并删除。', 'Photos stay in this browser and are never uploaded. Clearing browser data deletes them.') + '</p>' +
     '</section>';
@@ -500,7 +566,7 @@
         '<button type="button" class="settings-row" data-action="toggle-bigtext"><span>' + icon('file') + '<span><strong>' + L('大字模式（全站）', 'Large text (all pages)') + '</strong><small>' + (WA.state.settings.bigText ? L('已开启 · 所有页面', 'On · all pages') : L('关闭', 'Off')) + '</small></span></span>' + icon('chevron') + '</button>' +
         '<button type="button" class="settings-row danger" data-action="clear-data"><span>' + icon('trash') + '<span><strong>' + L('清除全部资料', 'Clear all data') + '</strong><small>' + L('档案、病历照片、定位和设置', 'File, photos, location and settings') + '</small></span></span>' + icon('chevron') + '</button>' +
       '</div>' +
-      '<div class="privacy-note">' + icon('lock') + '<p>' + L('胃安不设账号、不上传健康资料。资料仅保存在当前浏览器的 localStorage 中。换浏览器、无痕模式或清除缓存后会丢失。', 'TummyBuddy has no account and does not upload health data. Everything is stored in this browser’s localStorage. It is lost if you change browsers, use private mode or clear cache.') + '</p></div>' +
+      '<div class="privacy-note">' + icon('lock') + '<p>' + L('胃安不设账号，档案和照片不上传，只存在当前浏览器。位置坐标例外：急救页打开时会发送给地图服务换取地址（见关于页）。换浏览器、无痕模式或清除缓存会丢失资料。', 'Weisafety has no accounts. Your file and photos are not uploaded and stay in this browser. One exception: while the emergency page is open, coordinates go to mapping services to resolve an address (see About). Changing browser, private mode or clearing cache loses the data.') + '</p></div>' +
     '</section>';
 
     const sticky = '<div class="profile-sticky">' +
@@ -530,7 +596,7 @@
     return '<div class="page learn-page">' +
       '<header class="page-head">' + kicker(L('健康教育', 'HEALTH EDUCATION')) +
         '<h1>' + L('养胃小课', 'Stomach school') + '</h1>' +
-        '<p>' + L('不是养生玄学，是有出处的日常建议。每篇 2–3 分钟，先看懂，再决定要不要改。', 'Not wellness folklore — practical advice with sources. Each read takes 2–3 minutes. Understand first, then decide what to change.') + '</p>' +
+        '<p>' + L('每篇都标出来源和适用边界，读完再决定要不要改。', 'Every lesson lists its sources and limits. Read first, then decide what to change.') + '</p>' +
       '</header>' +
       safetyStrip(L('这些内容用于健康教育，不能替代医生诊断或处方。症状持续、加重或出现危险信号，请就医。', 'This is health education, not diagnosis or prescription. If symptoms persist, worsen or danger signs appear, seek care.')) +
       '<div class="filter-row" role="tablist">' + cats.map(function (c) {
@@ -556,34 +622,37 @@
     return '<div class="page about-page">' +
       '<header class="about-hero">' +
         '<div class="about-copy">' + kicker(L('关于胃安', 'ABOUT')) +
-          '<h1>' + L('我们是谁？', 'Who are we?') + '</h1>' +
-          '<p class="about-lead">' + L('几个被胃痛耽误过干饭的人，拉上消化科医生、中医师和做产品的朋友，做了一个不吓人、也不糊弄人的小工具。', 'A few people whose meals have been ruined by stomach pain, working with gastroenterologists, TCM practitioners and product friends on something that is neither scary nor sloppy.') + '</p>' +
-          '<p>' + L('我们不想再看到两种场面：一种是“忍忍就过去了”，最后拖成急诊；另一种是“网上说是胃癌”，把自己吓到睡不着。胃安想做的，是在中间放一盏路灯。', 'We are tired of two scenes: “it will pass” until it becomes an emergency, and “the internet says cancer” until you cannot sleep. TummyBuddy is a streetlight in the middle.') + '</p>' +
+          '<h1>' + L('胃安能做什么，不能做什么', 'What Weisafety does — and does not do') + '</h1><p class="team-tag">Weisafety</p>' +
         '</div>' +
-        '<div class="about-mascot">' + WA.mascot(190) + '<div class="about-bubble">' + L('“我不替你诊断。我帮你问对问题。”', '“I do not diagnose you. I help you ask the right questions.”') + '</div></div>' +
+        '<div class="about-mascot">' + WA.mascot(190) + '<div class="about-bubble">' + L('“固定规则，不生成诊断。”', '“Fixed rules. No generated diagnosis.”') + '</div></div>' +
       '</header>' +
-      sectionHead(L('三步说明', 'THE 3 STEPS'), L('三步，把“不舒服”说清楚', 'Three steps to explain what is wrong'), L('先保命，再说清，最后才是可能性。', 'Safety first, clarity second, possibilities last.')) +
+      sectionHead(L('判断方式', 'HOW IT DECIDES'), L('判断分三步', 'How the check works'), L('危险信号优先，可能方向最后。', 'Danger signs first, possible explanations last.')) +
       '<div class="process-grid">' +
-        '<div class="process-card"><span>01</span><div class="process-icon">' + icon('siren') + '</div><h3>' + L('先保命', 'Safety first') + '</h3><p>' + L('剧烈腹痛、呕血黑便、胸痛大汗、晕厥、孕期出血——这些不适合在家自测。先拨打 120。', 'Severe pain, vomiting blood or black stools, chest pain with sweat, fainting, pregnancy bleeding — these do not belong in a self-check. Call 120.') + '</p></div>' +
-        '<div class="process-card"><span>02</span><div class="process-icon">' + icon('file') + '</div><h3>' + L('再说清', 'Then clarity') + '</h3><p>' + L('把位置、时间、吃饭关系、反酸打嗝、用药、情绪和舌象放在一起看，而不是只盯“胃疼”两个字。', 'Put location, timing, meals, reflux, belching, medicines, mood and tongue together — not just the word “stomachache”.') + '</p></div>' +
-        '<div class="process-card"><span>03</span><div class="process-icon">' + icon('route') + '</div><h3>' + L('再判断', 'Then direction') + '</h3><p>' + L('给出优先科室、可能需要做的检查和要问医生的问题。不是病名判决书。', 'A priority clinic, possible tests and questions for the doctor. Not a verdict.') + '</p></div>' +
+        '<div class="process-card"><span>01</span><div class="process-icon">' + icon('siren') + '</div><h3>' + L('先排危险信号', 'Danger signs first') + '</h3><p>' + L('呕血、黑便、胸痛伴大汗、晕厥、腹部板硬、孕期腹痛出血等，命中任意一条就停止问卷，直接引导急救。', 'Vomiting blood, black stools, chest pain with sweating, fainting, a rigid belly, or pain or bleeding in pregnancy: any one of these stops the questionnaire and points to emergency care.') + '</p></div>' +
+        '<div class="process-card"><span>02</span><div class="process-icon">' + icon('file') + '</div><h3>' + L('再给就医方向', 'Then where to go') + '</h3><p>' + L('根据部位、时间、诱发因素、伴随症状和用药史，给出优先科室、就诊节奏、可能要做的检查。', 'Using location, timing, triggers, associated symptoms and medicines, it gives a priority clinic, how soon to seek care, and tests to discuss.') + '</p></div>' +
+        '<div class="process-card"><span>03</span><div class="process-icon">' + icon('route') + '</div><h3>' + L('最后才是可能方向', 'Possible explanations last') + '</h3><p>' + L('疾病名称只作为需要排查的方向，不是诊断结论；医生面诊后可能给出不同判断。', 'Any condition named is a direction to rule out, not a diagnosis. A doctor may reach a different conclusion after seeing you.') + '</p></div>' +
       '</div>' +
       '<div class="about-note">' + icon('route') + '<div><strong>' + L('该去哪一科，就写清楚。', 'Say which clinic — clearly.') + '</strong><p>' + L('刀割样咽痛不一定只看呼吸科；鼻窦炎也可能要耳鼻喉科。胃痛也不一定是胃病。我们会在结果里写清楚“先去哪一科”，而不是把所有不舒服都归到胃。', 'A knife-like sore throat is not always a respiratory problem; sinusitis may need ENT. Stomach pain is not always the stomach. The result says which clinic to go to first — it does not file everything under “gastritis”.') + '</p></div></div>' +
-      '<div class="about-note">' + icon('info') + '<div><strong>' + L('我们不是', 'We are not') + '</strong><p>' + L('不是医疗器械，不是急诊替代，不是处方生成器，也不是“AI 医生”。如果你正在犹豫要不要去医院，答案是：去吧。', 'Not a medical device, not an emergency service, not a prescription generator, not an “AI doctor”. If you are wondering whether to go to hospital, the answer is yes.') + '</p></div></div>' +
-      sectionHead(L('名字的由来', 'THE NAME'), L('为什么叫 TummyBuddy？', 'Why TummyBuddy?'), '', '') +
-      '<div class="name-card"><div class="name-word">Tummy<span>Buddy</span></div><p>' + L('tummy 是“肚子”，buddy 是“伙伴”。中文叫“胃安”，取“胃部安稳”的意思。我们希望它在手机里像一个不慌不忙的朋友。', '“Tummy” is your belly; a “buddy” is a friend. The Chinese name 胃安 means “a settled stomach”. We want it to feel like a calm friend on your phone.') + '</p></div>' +
-      sectionHead(L('知识底座与边界', 'SOURCES & BOUNDARIES'), L('知识底座与边界', 'Sources and boundaries'), '', '') +
+      '<div class="about-note">' + icon('info') + '<div><strong>' + L('边界', 'Limits') + '</strong><p>' + L('胃安不是医疗器械，也不替代急诊或医生。它不出处方，不做“AI 医生”。如果你正在犹豫要不要去医院，答案通常是：去吧。', 'Weisafety is not a medical device and does not replace emergency care or a doctor. It does not prescribe and is not an “AI doctor”. If you are wondering whether to go to hospital, the answer is usually yes.') + '</p></div></div>' +
+      sectionHead(L('名字', 'THE NAME'), L('为什么叫 Weisafety？', 'Why Weisafety?'), '', '') +
+      '<div class="name-card"><div class="name-word is-long">We <span>I</span> Safety</div><p>' + L('Weisafety 拆开是 We + I + Safety：We 是“我们”，I 谐音“爱”，Safety 是健康与安全。合起来就是“我们爱健康”。中文名“胃安”，取的是胃部安稳的意思。', 'Weisafety breaks down as We + I + Safety: We means “us”, I sounds like “love”, and Safety means health and safety — together, “we love health”. The Chinese name 胃安 means “a settled stomach”.') + '</p></div>' +
+      sectionHead(L('内容依据', 'SOURCES'), L('内容依据与边界', 'Sources and limits'), '', '') +
       '<div class="source-card">' +
-        '<div class="kb-stats"><span><b>8</b>' + L('个危险信号', 'red flags') + '</span><span><b>11</b>' + L('类常见情况', 'conditions') + '</span><span><b>7</b>' + L('篇养胃课', 'learning notes') + '</span><span><b>3</b>' + L('部核心参考', 'core references') + '</span></div>' +
+        '<div class="kb-stats"><span><b>8</b>' + L('条危险信号', 'red flags') + '</span><span><b>11</b>' + L('种常见方向', 'conditions') + '</span><span><b>7</b>' + L('篇养胃课', 'lessons') + '</span><span><b>20</b>' + L('条固定问答', 'FAQ entries') + '</span></div>' +
         '<p><strong>' + L('内容参考', 'References') + '</strong></p>' +
         '<ul>' +
-          '<li>' + L('《黄帝内经》情志与脾胃理论；《神农本草经》药物分类（仅作文化背景，不提供剂量与处方）。', 'Huangdi Neijing on emotion and the Spleen-Stomach; Shennong Bencao Jing for historical context only — no doses or prescriptions.') + '</li>' +
-          '<li>' + L('《内科学》消化系统章节、胃食管反流病 / 幽门螺杆菌 / 消化性溃疡相关诊疗共识。', 'Internal Medicine gastroenterology chapters; consensus guidance on GERD, H. pylori and peptic ulcer.') + '</li>' +
-          '<li>' + L('急诊分诊原则：危险信号优先于症状匹配；胸痛、消化道出血、晕厥、孕期腹痛按急症处理。', 'Emergency triage principles: danger signs outrank symptom matching; chest pain, GI bleeding, fainting and pregnancy pain are treated as emergencies.') + '</li>' +
+          '<li>' + L('中华医学会消化病学分会胃肠动力学组.《中国消化不良诊治指南（2022年，广州）》.', 'Chinese Society of Gastroenterology, Dyspepsia Group. Chinese guideline on functional dyspepsia (2022).') + '</li>' +
+          '<li>' + L('中华医学会消化病学分会.《2020年中国胃食管反流病专家共识》.', 'Chinese Society of Gastroenterology. Chinese expert consensus on gastro-oesophageal reflux disease (2020).') + '</li>' +
+          '<li>' + L('中华医学会消化病学分会幽门螺杆菌学组.《第六次全国幽门螺杆菌感染处理共识报告（2022年）》.', 'Chinese H. pylori Study Group. Sixth national consensus on H. pylori management (2022).') + '</li>' +
+          '<li>' + L('中华医学会消化病学分会.《中国慢性胃炎诊治指南（2022年，上海）》.', 'Chinese Society of Gastroenterology. Chinese guideline on chronic gastritis (2022).') + '</li>' +
+          '<li>' + L('中国医师协会急诊医师分会.《急性上消化道出血急诊诊治流程专家共识（2020年）》.', 'Chinese Emergency Medicine Association. Expert consensus on emergency management of acute upper GI bleeding (2020).') + '</li>' +
+          '<li>' + L('ESC 2019 慢性冠脉综合征指南；AHA/ACC 2021 胸痛评估与诊断指南.', '2019 ESC guidelines on chronic coronary syndromes; 2021 AHA/ACC guideline for chest pain evaluation and diagnosis.') + '</li>' +
+          '<li>' + L('《内科学》（第 9 版）消化系统章节；《中医内科学》脾胃病证章节（仅作健康教育，不提供方剂与剂量）。', 'Internal Medicine (9th ed.), gastroenterology chapters; TCM Internal Medicine, spleen-stomach patterns (education only; no formulae or doses).') + '</li>' +
         '</ul>' +
-        '<p class="micro-note">' + L('本演示没有训练或微调任何大模型，也没有把教材原文直接变成诊断结论。所有结论来自可解释的规则与经过整理的科普内容。正式版会把医生审核过的教材条目做成检索增强，而不是让模型自由发挥。', 'This demo does not train or fine-tune any large model, and does not turn textbook text directly into diagnoses. Results come from explainable rules and curated education content. A production version would use doctor-reviewed textbook passages as retrieval support — not let a model improvise.') + '</p>' +
+        '<p class="micro-note">' + L('审核状态：课程团队编写，未经执业医师逐条审核，未经临床验证，不是注册医疗器械。正式用于临床前，需要消化科与急诊科医生审核规则与文案。', 'Review status: written by a course team. Not reviewed line by line by a licensed physician, not clinically validated, and not a registered medical device. Before clinical use, gastroenterology and emergency physicians would need to review the rules and text.') + '</p><p class="micro-note">' + L('内容版本 v' + WA.VERSION + ' · 最后更新 ' + WA.UPDATED + ' · 适用 18 岁以上、非孕期成人。儿童、孕产妇急症、意识障碍或无法自主填写者不适用本工具，请直接就医。', 'Content v' + WA.VERSION + ' · last updated ' + WA.UPDATED + ' · for adults 18+, not pregnant. Not for children, obstetric emergencies, or anyone drowsy or unable to answer; seek care directly.') + '</p>' +
       '</div>' +
-      '<div class="version-line"><span>' + L('胃安 / TummyBuddy', 'TummyBuddy / 胃安') + ' · v' + WA.VERSION + '</span><span>' + L('双语原型 · 仅用于健康教育与产品演示', 'Bilingual prototype · health education and product demo only') + '</span></div>' +
+      '<div class="team-card">' + icon('shield') + '<div><strong>Weisafety</strong><p>' + L('课程项目团队 · 胃安', 'Course project team · Weisafety') + '</p></div></div>' +
+      '<div class="version-line"><span>' + L('胃安 / Weisafety', 'Weisafety / 胃安') + ' · v' + WA.VERSION + '</span><span>' + L('课程项目 · 健康教育与就医方向参考', 'Course project · health education and care direction only') + '</span></div>' +
     '</div>';
   };
 
@@ -603,9 +672,9 @@
     const region = WA.regionText(loc);
     const regionLine = region || (loc.geocoding ? L('正在解析省 / 市 / 区 / 街道…', 'Resolving province / city / district / street…') : (loc.geocodeError ? L('行政区划未解析，请手动补全', 'Region not resolved — please complete it manually') : L('行政区划待解析', 'Region not resolved yet')));
     return '<div class="emergency-loc ' + (has ? 'is-on' : 'is-off') + '">' +
-      '<div class="el-top"><span class="live-dot"></span><strong>' + (has ? L('实时定位', 'Live location') : L('定位未开启', 'Location is off')) + '</strong><span id="loc-updated">' + WA.timeAgo(loc.updatedAt) + '</span></div>' +
+      '<div class="el-top"><span class="live-dot"></span><strong>' + (has ? L('已记录位置', 'Location saved') : L('位置未记录', 'No location saved')) + '</strong><span id="loc-updated">' + WA.timeAgo(loc.updatedAt) + '</span></div>' +
       '<div class="el-region" id="loc-region">' + esc(regionLine) + '</div>' +
-      '<div class="el-address" id="loc-address">' + esc(has ? WA.locationText() : L('现在开启定位，救护车才能找到你。', 'Turn on location now so the ambulance can find you.')) + '</div>' +
+      '<div class="el-address" id="loc-address">' + esc(has ? WA.locationText() : L('没有位置也能拨 120；接通后请直接说清地址。', 'You can call 120 without a saved location — just say the address clearly.')) + '</div>' +
       '<div class="el-meta"><span>' + icon('locate') + '<span id="loc-coords">' + WA.coordText(loc) + '</span></span><span>±<span id="loc-accuracy">' + (loc.accuracy ? Math.round(loc.accuracy) : '—') + '</span> m</span></div>' +
       '<div class="el-actions">' +
         (has ? '<button type="button" class="mini-btn" data-action="speak-location">' + icon('volume') + L('朗读地址', 'Read address') + '</button>' +
@@ -614,7 +683,7 @@
           '<button type="button" class="mini-btn" data-action="lookup-address">' + icon('search') + L('解析省市区', 'Resolve region') + '</button>'
           : '<button type="button" class="btn btn-dark btn-small" data-action="request-location">' + icon('locate') + L('立即开启定位', 'Turn on location now') + '</button>') +
       '</div>' +
-      (has ? '<p class="el-note">' + (loc.geocodePartial ? L('街道未解析，可手动补全。', 'Street not resolved — complete it manually.') + ' ' : '') + L('“朗读地址”只在本机播放，不会自动传给 120。内容包含省 / 市 / 区 / 街道和坐标。为解析行政区划，坐标会发送给 OpenStreetMap 和备用区划服务。', '“Read address” only plays on this device and is not sent to 120 automatically. It includes province / city / district / street and coordinates. Coordinates are sent to OpenStreetMap and a backup region service.') + '</p>' : '') +
+      (has ? '<p class="el-note">' + (loc.geocodePartial ? L('街道未解析，可手动补全。', 'Street not resolved — complete it manually.') + ' ' : '') + L('“朗读地址”只在本机播放，不会自动传给 120。位置只在急救页打开时更新，离开后停止；坐标会发送给 OpenStreetMap 和备用区划服务（BigDataCloud）换取地址，不发送档案。', '“Read address” plays on this device only and is not sent to 120. Location updates only while this page is open and stops when you leave; coordinates go to OpenStreetMap and a backup service (BigDataCloud) to resolve an address — your file is not sent.') + '</p>' : '') +
     '</div>';
   }
 
@@ -631,8 +700,9 @@
         '<div><small>' + L('慢病', 'Conditions') + '</small><strong>' + (WA.conditionLabels().join('、') || L('未填写', 'Not set')) + '</strong></div>' +
         '<div><small>' + L('用药', 'Medicines') + '</small><strong>' + esc(medText) + '</strong></div>' +
         '<div><small>' + L('过敏', 'Allergies') + '</small><strong>' + (p.allergies ? esc(p.allergies) : (p.noAllergies ? L('无已知过敏', 'No known allergies') : L('未填写', 'Not set'))) + '</strong></div>' +
+        '<div><small>' + L('血型', 'Blood type') + '</small><strong>' + (p.bloodType && p.bloodType !== '不清楚' ? esc(p.bloodType) : L('未填写', 'Not set')) + '</strong></div>' +
       '</div>' +
-      (comp.score < 60 ? '<div class="inline-warning is-danger">' + icon('alert') + '<span>' + L('档案不完整：急救人员可能不知道你的病史、用药和联系人。现在补齐，别等昏迷。', 'Your file is incomplete: medics may not know your history, medicines or contact. Fill it in now.') + '</span><button type="button" class="text-link" data-action="nav" data-nav="profile">' + L('去补齐', 'Complete it') + icon('arrow') + '</button></div>' : '') +
+      (comp.score < 60 ? '<div class="inline-warning is-danger">' + icon('alert') + '<span>' + L('档案不完整：急救人员可能拿不到你的病史、用药和联系人。建议现在补齐。', 'Your file is incomplete: medics may not have your history, medicines or contact. Filling it in now helps.') + '</span><button type="button" class="text-link" data-action="nav" data-nav="profile">' + L('去补齐', 'Complete it') + icon('arrow') + '</button></div>' : '') +
       '<div class="em-info-actions">' +
         (contactReady
           ? '<a class="btn btn-dark btn-small" href="tel:' + esc(contactPhone) + '" data-action="call-contact">' + icon('phone') + L('拨打紧急联系人', 'Call contact') + '</a>' +
@@ -710,19 +780,19 @@
 
     return '<div class="emergency-page">' +
       '<div class="emergency-bar">' +
-        '<span class="em-badge"><i></i>' + L('危急检测 · 急救模式', 'EMERGENCY MODE') + '</span>' +
+        '<span class="em-badge"><i></i>' + L('急救页', 'EMERGENCY') + '</span>' +
         '<span class="em-timer" id="emergency-timer" aria-label="' + L('已进入急救模式的时间', 'Time in emergency mode') + '">' + initial + '</span>' +
         '<button type="button" class="bigtext-btn' + (WA.state.settings.bigText ? ' is-on' : '') + '" data-action="toggle-bigtext">' + icon('file') + L('大字模式', 'Large text') + '</button>' +
       '</div>' +
 
       '<section class="em-hero">' +
         '<div class="em-hero-copy">' +
-          '<p class="em-kicker">' + L('不要等自测结果 · 不要自己开车', 'DO NOT WAIT FOR A RESULT · DO NOT DRIVE YOURSELF') + '</p>' +
+          '<p class="em-kicker">' + L('不要等结果 · 不要自己开车', 'DO NOT WAIT FOR A RESULT · DO NOT DRIVE YOURSELF') + '</p>' +
           '<h1>' + L('现在拨打 ', 'Call ') + '<span>120</span>' + L('。', ' now.') + '</h1>' +
-          '<p class="em-lead">' + L('你进入了危急检测。下面的动作只是等待救护车时的安全措施，不能代替急救。', 'You are in emergency mode. The steps below are safety measures while you wait — they do not replace emergency care.') + '</p>' +
+          '<p class="em-lead">' + L('你已进入急救页。下面的动作只是等待救护车时的安全措施，不能代替急救。', 'You are on the emergency page. The steps below are safety measures while you wait — they do not replace emergency care.') + '</p>' +
           '<a class="call-button" href="tel:120" data-action="call120">' +
             '<span class="call-icon">' + icon('phone') + '</span>' +
-            '<span class="call-copy"><strong>' + L('一键拨打 120（测试）', 'Call 120 (test)') + '</strong><small>' + L('测试号码 · 拨号后开免提，读出地址', 'Test number · speakerphone on, read the address') + '</small></span>' +
+            '<span class="call-copy"><strong>' + L('一键拨打 120', 'Call 120') + '</strong><small>' + L('拨号后开免提，读出地址', 'Speakerphone on, read the address') + '</small></span>' +
             '<span class="call-arrow">' + icon('arrow') + '</span>' +
           '</a>' +
           '<div class="call-contact-row">' +
@@ -739,7 +809,7 @@
                 '</button>') +
           '</div>' +
           '<p class="em-call-note">' + L('网页不能把定位或病史自动传给急救中心。“朗读地址”只在本机播放。拨号后请打开免提，把下方地址读给调度员。', 'A web page cannot send your location or history to the dispatcher automatically. “Read address” only plays on this device. After dialling, use speakerphone and read the address aloud.') + '</p>' +
-          '<p class="em-region">' + L('测试拨打 120 · 正式急救 120 / 999 / 119 · 海外请拨当地急救电话', 'Test number 120 · real emergency 120 / 999 / 119 · use your local number elsewhere') + '</p>' +
+          '<p class="em-region">' + L('急救 120 / 999 / 119 · 海外请拨当地急救电话', 'Emergency 120 / 999 / 119 · use your local number elsewhere') + '</p>' +
           '<button type="button" class="text-link light" data-action="speak-emergency">' + icon('volume') + L('先听一遍急救要点', 'Hear the key steps first') + '</button>' +
         '</div>' +
         '<div class="em-hero-side">' +
@@ -749,7 +819,7 @@
             '<div class="breath-orb" id="breath-orb"><span id="breath-label">' + L('准备好了就开始', 'Ready when you are') + '</span></div>' +
             '<div class="breath-copy"><strong>' + L('疼得看不清屏幕？', 'Pain making the screen hard to read?') + '</strong><p>' + L('打开大字模式，或跟着圆点呼吸：吸 4 秒，呼 6 秒。', 'Turn on large text, or follow the circle: in for 4, out for 6.') + '</p>' +
               '<div class="breath-actions"><button type="button" class="mini-btn" data-action="toggle-breath">' + icon('breath') + '<span data-breath-label>' + L('开始呼吸引导', 'Start breathing guide') + '</span></button>' +
-              '<button type="button" class="mini-btn" data-action="toggle-music"><span data-audio-icon>' + icon(WA.state.ui.music ? 'stop' : 'music') + '</span><span data-audio-label>' + (WA.state.ui.music ? L('停止舒缓音', 'Stop calming audio') : L('播放舒缓音', 'Play calming audio')) + '</span></button></div>' +
+              '<button type="button" class="mini-btn" data-action="toggle-music"><span data-audio-icon>' + icon(WA.state.ui.music ? 'stop' : 'music') + '</span><span data-audio-label>' + (WA.state.ui.music ? L('停止环境音', 'Stop sound') : L('播放环境音', 'Play sound')) + '</span></button></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -791,14 +861,14 @@
       '<section class="companion">' +
         '<div class="companion-mascot">' + WA.mascot(146) + '</div>' +
         '<div class="companion-copy">' +
-          kicker(L('陪伴模式', 'COMPANION')) +
-          '<h2>' + L('小安在。你不用一个人扛。', 'An is here. You do not have to do this alone.') + '</h2>' +
-          '<p>' + L('如果屏幕模糊，按下面任意一个按钮。语音会慢一点、重复一遍；音乐只是帮你稳住呼吸，不能替代急救。', 'If the screen is blurry, use any button below. The voice will slow down and repeat. Music only helps you breathe; it never replaces emergency care.') + '</p>' +
+          kicker(L('看不清屏幕时', 'IF THE SCREEN IS HARD TO READ')) +
+          '<h2>' + L('打开大字、朗读或呼吸引导。', 'Use large text, read-aloud or a breathing guide.') + '</h2>' +
+          '<p>' + L('这些功能只在本机运行，不会替你联系急救中心。语音和 120 调度员的指令冲突时，以 120 为准。', 'These tools run on this device only and do not contact emergency services for you. If the voice conflicts with the 120 dispatcher, follow the dispatcher.') + '</p>' +
           '<div class="companion-actions">' +
             '<button type="button" class="btn btn-ghost btn-small" data-action="speak-emergency">' + icon('volume') + L('语音播报急救要点', 'Read the key steps') + '</button>' +
             '<button type="button" class="btn btn-ghost btn-small" data-action="toggle-bigtext">' + icon('file') + L('大字急救', 'Large-text emergency') + '</button>' +
             '<button type="button" class="btn btn-ghost btn-small" data-action="toggle-breath">' + icon('breath') + '<span data-breath-label>' + L('开始呼吸引导', 'Start breathing guide') + '</span></button>' +
-            '<button type="button" class="btn btn-ghost btn-small" data-action="toggle-music"><span data-audio-icon>' + icon(WA.state.ui.music ? 'stop' : 'music') + '</span><span data-audio-label>' + (WA.state.ui.music ? L('停止舒缓音', 'Stop calming audio') : L('播放舒缓音', 'Play calming audio')) + '</span></button>' +
+            '<button type="button" class="btn btn-ghost btn-small" data-action="toggle-music"><span data-audio-icon>' + icon(WA.state.ui.music ? 'stop' : 'music') + '</span><span data-audio-label>' + (WA.state.ui.music ? L('停止环境音', 'Stop sound') : L('播放环境音', 'Play sound')) + '</span></button>' +
           '</div>' +
           '<p class="micro-note">' + L('如果语音和 120 调度员的指令冲突，以 120 为准。', 'If the voice here conflicts with the 120 dispatcher, follow the dispatcher.') + '</p>' +
         '</div>' +
@@ -807,8 +877,8 @@
       emergencyInfoCard() +
 
       '<section class="em-uncertain">' +
-        '<div><strong>' + L('如果你其实不确定是不是急症', 'If you are not sure this is an emergency') + '</strong><p>' + L('先做 30 秒危险信号核对。不要因为“怕麻烦”而留在急救页，也不要因为“还能忍”而离开。', 'Run the 30-second danger check. Do not stay here out of politeness, and do not leave because you can still bear it.') + '</p></div>' +
-        '<div class="em-uncertain-actions"><button type="button" class="btn btn-ghost btn-small" data-action="emergency-uncertain">' + L('做 30 秒核对', 'Run the 30-second check') + icon('arrow') + '</button><button type="button" class="btn btn-ghost btn-small" data-action="home">' + L('返回首页', 'Back home') + '</button></div>' +
+        '<div><strong>' + L('如果你其实不确定是不是急症', 'If you are not sure this is an emergency') + '</strong><p>' + L('可以再核对一遍危险信号。不要因为“怕麻烦”留在急救页，也不要因为“还能忍”就离开。', 'Check the danger signs once more. Do not stay here out of politeness, and do not leave just because you can still bear it.') + '</p></div>' +
+        '<div class="em-uncertain-actions"><button type="button" class="btn btn-ghost btn-small" data-action="emergency-uncertain">' + L('核对危险信号', 'Check danger signs') + icon('arrow') + '</button><button type="button" class="btn btn-ghost btn-small" data-action="home">' + L('返回首页', 'Back home') + '</button></div>' +
       '</section>' +
 
       '<footer class="em-footer">' + L('本页不替代急救调度员的指导。若症状与你的判断不一致，以 120 和现场医生的意见为准。', 'This page does not replace the dispatcher. If your judgement conflicts with 120 or the on-scene doctor, follow them.') + '</footer>' +
@@ -824,7 +894,7 @@
     return '<div class="flow-head">' +
       '<button type="button" class="back-btn" data-action="' + (backAction || 'back') + '">' + icon('back') + '<span>' + L('返回', 'Back') + '</span></button>' +
       '<div class="flow-progress"><div class="flow-segs">' + segs + '</div><span>' + label + '</span></div>' +
-      '<span class="flow-time">' + icon('clock') + L('约 3 分钟', 'about 3 min') + '</span>' +
+      '<span class="flow-time">' + icon('file') + L('共 3 步', '3 steps') + '</span>' +
     '</div>';
   }
 
@@ -839,8 +909,8 @@
   function moderateClusters() {
     return '<div class="page flow-page moderate-page">' +
       flowHead(0, 3, L('第 1 / 3 步 · 选择症状', 'Step 1 of 3 · choose symptoms'), 'home') +
-      '<header class="flow-title">' + kicker(L('定向排查', 'FOCUSED TRIAGE')) +
-        '<h1>' + L('最像哪一种？', 'What feels closest?') + '</h1>' +
+      '<header class="flow-title">' + kicker(L('快速排查', 'FOCUSED CHECK')) +
+        '<h1>' + L('最接近哪一种情况？', 'Which feels closest?') + '</h1>' +
         '<p>' + L('选最困扰你的那一类。下一步仍会先排危险信号，选错也没关系。', 'Pick what bothers you most. The next step still screens for danger, so a wrong choice is not fatal.') + '</p>' +
       '</header>' +
       '<div class="cluster-grid">' + WA.CLUSTERS.map(function (c) {
@@ -1006,27 +1076,27 @@
     return '<div class="flow-head">' +
       '<button type="button" class="back-btn" data-action="mild-back">' + icon('back') + '<span>' + L('返回', 'Back') + '</span></button>' +
       '<div class="flow-progress"><div class="flow-segs">' + segs + '</div><span>' + label + '</span></div>' +
-      '<span class="flow-time">' + icon('clock') + L('约 6–8 分钟', 'about 6–8 min') + '</span>' +
+      '<span class="flow-time">' + icon('file') + L('共 5 段', '5 sections') + '</span>' +
     '</div>';
   }
 
   function mildIntro() {
     return '<div class="page flow-page mild-page">' +
       '<div class="mild-hero">' +
-        '<div class="mild-hero-copy">' + kicker(L('全面测评', 'FULL CHECK')) +
-          '<h1>' + L('不着急，我们慢慢看。', 'Not urgent. Let’s look properly.') + '</h1>' +
-          '<p class="mild-lead">' + L('这不是一张考试卷。5 个小段，6–8 分钟，把症状、饮食、情绪和舌象放在一起。照片可以跳过。', 'This is not an exam. Five short sections, 6–8 minutes, putting symptoms, food, mood and tongue together. Photos are optional.') + '</p>' +
-          '<div class="mild-meta"><span>' + icon('clock') + L('6–8 分钟', '6–8 minutes') + '</span><span>' + icon('file') + L('5 个小段', '5 sections') + '</span><span>' + icon('camera') + L('照片可选', 'Photos optional') + '</span></div>' +
+        '<div class="mild-hero-copy">' + kicker(L('详细记录', 'CARE RECORD')) +
+          '<h1>' + L('带你说清自己的不适', 'Put your symptoms into words') + '</h1>' +
+          '<p class="mild-lead">' + L('按部位、时间、饮食睡眠和用药记录，最后生成一页可以给医生看的摘要。照片和舌象是可选项，不拍也能完成。', 'Record location, timing, food, sleep and medicines, then get a one-page summary for your doctor. Photos and tongue images are optional — you can finish without them.') + '</p>' +
+          '<div class="mild-meta"><span>' + icon('clock') + L('可随时停下', 'Stop any time') + '</span><span>' + icon('file') + L('5 个小段', '5 sections') + '</span><span>' + icon('camera') + L('照片可选', 'Photos optional') + '</span></div>' +
           '<button type="button" class="btn btn-primary btn-large" data-action="mild-start">' + L('开始第 1 段', 'Start section 1') + icon('arrow') + '</button>' +
         '</div>' +
-        '<div class="mild-hero-visual">' + WA.mascot(170) + '<div class="mild-bubble">' + L('“不用一次说对。想到什么说什么，我会帮你归类。”', '“You do not have to get it right. Say what comes to mind; I will help sort it.”') + '</div></div>' +
+        '<div class="mild-hero-visual">' + WA.mascot(170) + '<div class="mild-bubble">' + L('“照片可以跳过；答案只留在本页。”', '“Photos are optional; answers stay on this page.”') + '</div></div>' +
       '</div>' +
       '<div class="mild-outline">' +
         '<div><span>01</span><strong>' + L('哪里、怎么不舒服', 'Where and how') + '</strong><small>' + L('部位 · 感觉 · 时间', 'Location · feeling · timing') + '</small></div>' +
         '<div><span>02</span><strong>' + L('用你的话说一遍', 'Say it in your words') + '</strong><small>' + L('文字或语音', 'Type or speak') + '</small></div>' +
         '<div><span>03</span><strong>' + L('吃、睡、情绪', 'Food, sleep, mood') + '</strong><small>' + L('饮食 · 二便 · 睡眠', 'Food · stools · sleep') + '</small></div>' +
         '<div><span>04</span><strong>' + L('舌面手诊（可选）', 'Tongue, face, hand (optional)') + '</strong><small>' + L('拍照 · 只存本机', 'Photos · local only') + '</small></div>' +
-        '<div><span>05</span><strong>' + L('确认并分析', 'Review and analyse') + '</strong><small>' + L('下一步 · 4 周计划', 'Next step · 4-week plan') + '</small></div>' +
+        '<div><span>05</span><strong>' + L('确认并生成摘要', 'Review and generate') + '</strong><small>' + L('下一步 · 4 周计划', 'Next step · 4-week plan') + '</small></div>' +
       '</div>' +
       safetyStrip(L('如果中途出现剧烈腹痛、呕血黑便、胸痛大汗或晕厥，立即停止，拨打 120。', 'If severe pain, vomiting blood or black stools, chest pain with sweating, or fainting appears, stop and call 120.')) +
       '<p class="micro-note">' + L('本测评不做胃镜、不抽血、不替代医生。结果只用于健康教育和就医方向参考。', 'This check does not replace gastroscopy, blood tests or a doctor. Results are for education and care direction only.') + '</p>' +
@@ -1034,29 +1104,22 @@
   }
 
   /* 腹部分区：患者右侧 = 图像左侧。
-     九宫格的每一块单独按身体轮廓裁剪，数字和文字画在裁剪之外，避免被边缘切掉。 */
-  const ZONE_COLS = [[58, 106], [106, 154], [154, 202]];
-  const ZONE_ROWS = [[98, 148], [148, 202], [202, 262]];
-  const TORSO_PATH = 'M115 50 C104 52 92 56 82 64 C72 72 64 84 60 98 L56 120 L58 150 L64 198 L70 244 L76 280 L82 302 L178 302 L184 280 L190 244 L196 198 L202 150 L204 120 L200 98 C196 84 188 72 178 64 C168 56 156 52 145 50 Z';
-  const ARM_LEFT = 'M62 100 C50 108 44 122 42 140 L40 186 C40 194 46 198 52 195 L60 191 L62 150 Z';
-  const ARM_RIGHT = 'M198 100 C210 108 216 122 218 140 L220 186 C220 194 214 198 208 195 L200 191 L198 150 Z';
-
+     新的人体剪影底图 370×520，九宫格按腹部位置重新对齐。 */
+  /* 九个部位按镜像人体模型摆放：患者右侧 = 图片右侧。 */
   const BODY_ZONES = [
-    { id: 'right_upper', n: 2, col: 0, row: 0, label: { zh: '右上腹（你的右侧 · 肝、胆）', en: 'Right upper (your right · liver, gallbladder)' }, short: { zh: '右上腹', en: 'R upper' } },
-    { id: 'epigastric', n: 1, col: 1, row: 0, label: { zh: '上腹正中 · 心窝（剑突下）', en: 'Upper middle · below the breastbone' }, short: { zh: '心窝', en: 'Upper mid' } },
-    { id: 'left_upper', n: 3, col: 2, row: 0, label: { zh: '左上腹（你的左侧 · 胃）', en: 'Left upper (your left · stomach)' }, short: { zh: '左上腹', en: 'L upper' } },
-    { id: 'right_flank', n: 4, col: 0, row: 1, label: { zh: '右侧腹（右腰侧）', en: 'Right flank' }, short: { zh: '右腰', en: 'R flank' } },
-    { id: 'periumbilical', n: 5, col: 1, row: 1, label: { zh: '脐周（肚脐周围）', en: 'Around the navel' }, short: { zh: '脐周', en: 'Navel' } },
-    { id: 'left_flank', n: 6, col: 2, row: 1, label: { zh: '左侧腹（左腰侧）', en: 'Left flank' }, short: { zh: '左腰', en: 'L flank' } },
-    { id: 'right_lower', n: 7, col: 0, row: 2, label: { zh: '右下腹（阑尾附近）', en: 'Right lower (near the appendix)' }, short: { zh: '右下腹', en: 'R lower' } },
-    { id: 'lower', n: 8, col: 1, row: 2, label: { zh: '下腹 / 小腹（耻骨上）', en: 'Lower belly (above the pubis)' }, short: { zh: '下腹', en: 'Lower' } },
-    { id: 'left_lower', n: 9, col: 2, row: 2, label: { zh: '左下腹', en: 'Left lower belly' }, short: { zh: '左下腹', en: 'L lower' } }
+    { id: 'right_upper', n: 2, pt: [230, 269], label: { zh: '右上腹（你的右侧 · 肝、胆）', en: 'Right upper (your right · liver, gallbladder)' }, short: { zh: '右上腹', en: 'R upper' } },
+    { id: 'epigastric', n: 1, pt: [182, 269], label: { zh: '上腹正中 · 心窝（剑突下）', en: 'Upper middle · below the breastbone' }, short: { zh: '心窝', en: 'Upper mid' } },
+    { id: 'left_upper', n: 3, pt: [135, 269], label: { zh: '左上腹（你的左侧 · 胃）', en: 'Left upper (your left · stomach)' }, short: { zh: '左上腹', en: 'L upper' } },
+    { id: 'right_flank', n: 4, pt: [230, 330], label: { zh: '右侧腹（右腰侧）', en: 'Right flank' }, short: { zh: '右腰', en: 'R flank' } },
+    { id: 'periumbilical', n: 5, pt: [182, 330], label: { zh: '脐周（肚脐周围）', en: 'Around the navel' }, short: { zh: '脐周', en: 'Navel' } },
+    { id: 'left_flank', n: 6, pt: [135, 330], label: { zh: '左侧腹（左腰侧）', en: 'Left flank' }, short: { zh: '左腰', en: 'L flank' } },
+    { id: 'right_lower', n: 7, pt: [230, 390], label: { zh: '右下腹（阑尾附近）', en: 'Right lower (near the appendix)' }, short: { zh: '右下腹', en: 'R lower' } },
+    { id: 'lower', n: 8, pt: [182, 390], label: { zh: '下腹 / 小腹（耻骨上）', en: 'Lower belly (above the pubis)' }, short: { zh: '下腹', en: 'Lower' } },
+    { id: 'left_lower', n: 9, pt: [135, 390], label: { zh: '左下腹', en: 'Left lower belly' }, short: { zh: '左下腹', en: 'L lower' } }
   ];
   const DIFFUSE_LOCATION = { id: 'diffuse', n: 10, label: { zh: '整个肚子 / 说不清', en: 'Whole belly / not sure' }, short: { zh: '整个肚子', en: 'Whole belly' } };
   const BODY_LOCATIONS = BODY_ZONES.map(function (z) {
-    const cx = (ZONE_COLS[z.col][0] + ZONE_COLS[z.col][1]) / 2;
-    const cy = (ZONE_ROWS[z.row][0] + ZONE_ROWS[z.row][1]) / 2;
-    return { id: z.id, n: z.n, cx: cx, cy: cy, label: z.label, short: z.short };
+    return { id: z.id, n: z.n, cx: z.pt[0], cy: z.pt[1], label: z.label, short: z.short };
   }).concat([{ id: DIFFUSE_LOCATION.id, n: DIFFUSE_LOCATION.n, label: DIFFUSE_LOCATION.label, short: DIFFUSE_LOCATION.short }]);
 
 
@@ -1132,44 +1195,24 @@
 
   function bodyMap() {
     const selected = WA.state.mild.answers.location;
-    const cells = BODY_ZONES.map(function (z) {
-      const x0 = ZONE_COLS[z.col][0], x1 = ZONE_COLS[z.col][1];
-      const y0 = ZONE_ROWS[z.row][0], y1 = ZONE_ROWS[z.row][1];
-      return '<rect class="bz-cell" data-z="' + z.id + '" x="' + (x0 + 1.5) + '" y="' + (y0 + 1.5) + '" width="' + (x1 - x0 - 3) + '" height="' + (y1 - y0 - 3) + '" rx="8"></rect>';
-    }).join('');
-
     const marks = BODY_ZONES.map(function (z) {
-      const x0 = ZONE_COLS[z.col][0], x1 = ZONE_COLS[z.col][1];
-      const y0 = ZONE_ROWS[z.row][0], y1 = ZONE_ROWS[z.row][1];
-      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const cx = z.pt[0], cy = z.pt[1];
       const on = selected === z.id;
       return '<g class="bmark' + (on ? ' is-active' : '') + '" data-action="mild-loc" data-id="' + z.id + '" role="button" tabindex="0" aria-label="' + esc(tx(z.label)) + '" aria-pressed="' + on + '">' +
         '<title>' + esc(tx(z.label)) + '</title>' +
-        '<rect x="' + (x0 + 1.5) + '" y="' + (y0 + 1.5) + '" width="' + (x1 - x0 - 3) + '" height="' + (y1 - y0 - 3) + '" rx="8" fill="transparent"></rect>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="11"></circle>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="15"></circle>' +
         '<text class="bz-n" x="' + cx + '" y="' + (cy + 4.2) + '">' + z.n + '</text>' +
       '</g>';
     }).join('');
 
     return '<div class="body-map-wrap">' +
       '<div class="body-map" role="group" aria-label="' + esc(L('点击身体部位选择最不舒服的位置', 'Tap a body area to choose where it hurts most')) + '">' +
-        '<svg class="body-svg" viewBox="0 0 260 330">' +
-          '<defs>' +
-            '<clipPath id="torsoClip"><path d="' + TORSO_PATH + '"/></clipPath>' +
-            '<linearGradient id="torsoFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF2E4"/><stop offset="1" stop-color="#F0E1CB"/></linearGradient>' +
-          '</defs>' +
-          '<ellipse cx="130" cy="26" rx="17" ry="19" fill="#F4E7D3" stroke="#2F5A4A" stroke-width="2"/>' +
-          '<path d="M121 42h18v12h-18z" fill="#F4E7D3" stroke="#2F5A4A" stroke-width="2" stroke-linejoin="round"/>' +
-          '<path d="' + TORSO_PATH + '" fill="url(#torsoFill)" stroke="#2F5A4A" stroke-width="2.2" stroke-linejoin="round"/>' +
-          '<g clip-path="url(#torsoClip)">' +
-            '<path d="M58 104c16-9 36-10 47-3v26c-14 7-32 4-47-3Z" fill="#C98A6A" opacity=".14"/>' +
-            '<path d="M152 104c15-6 30-1 32 13 1 12-9 21-23 19-10-2-13-12-11-21Z" fill="#D9A05B" opacity=".17"/>' +
-            cells +
+        '<svg class="body-svg" viewBox="0 0 370 520">' +
+          '<image href="assets/body-map.webp" x="0" y="0" width="370" height="520" preserveAspectRatio="xMidYMid meet"></image>' +
+          '<g class="body-regions" aria-hidden="true">' +
+            '<path d="M158 240v180M206 240v180M114 300h140M114 360h140" fill="none" stroke="rgba(47,90,74,.24)" stroke-width="1"></path>' +
           '</g>' +
-          '<path d="' + TORSO_PATH + '" fill="none" stroke="#2F5A4A" stroke-width="2.2" stroke-linejoin="round"/>' +
-          '<path d="M106 62c12 5 36 5 48 0" fill="none" stroke="#D8C3A8" stroke-width="1.4" stroke-linecap="round"/>' +
           marks +
-          '<circle cx="130" cy="188" r="3" fill="#2F5A4A" opacity=".45"/>' +
         '</svg>' +
       '</div>' +
       '<button type="button" class="body-diffuse' + (selected === 'diffuse' ? ' is-active' : '') + '" data-action="mild-loc" data-id="diffuse" aria-pressed="' + (selected === 'diffuse') + '">' +
@@ -1178,7 +1221,7 @@
       '<div class="body-legend">' + BODY_LOCATIONS.slice(0, 9).map(function (z) {
         return '<button type="button" class="legend-row' + (selected === z.id ? ' is-active' : '') + '" data-action="mild-loc" data-id="' + z.id + '"><span class="legend-num">' + z.n + '</span><span>' + tx(z.label) + '</span></button>';
       }).join('') + '</div>' +
-      '<p class="body-hint">' + L('不确定具体位置就选“整个肚子”；医生问诊时，能指出大概位置就够用了。', 'If you are unsure, choose “whole belly”. Pointing to the general area is enough for a doctor.') + '</p>' +
+      '<p class="body-hint">' + L('图为镜像视角，图片右侧对应你的右侧。不确定具体位置就选“整个肚子”；医生问诊时，能指出大概位置就够用了。', 'The figure is mirrored: the right side of the image is your right. If unsure, choose “whole belly”. Pointing to the general area is enough for a doctor.') + '</p>' +
     '</div>';
   }
 
@@ -1317,6 +1360,19 @@
         { value: 'grief', label: L('悲伤 / 失落', 'Grief / loss') }
       ], 'single') +
       '<div class="emotion-note">' + icon('leaf') + '<p>' + L('中医说“思伤脾”“肝气犯胃”。这不是说胃痛是“想出来的”，而是提醒：情绪会真实地改变胃酸、蠕动和疼痛敏感度。', 'TCM says overthinking injures the Spleen and Liver qi invades the Stomach. This does not mean the pain is “in your head”; mood really changes acid, motility and pain sensitivity.') + '</p></div></div>' +
+      '<div class="q-group"><div class="q-head"><h3>' + L('平时喝酒吗？', 'Do you drink alcohol?') + '</h3><span>' + L('酒精直接刺激胃黏膜', 'Alcohol irritates the stomach lining') + '</span></div>' + chipGroup('alcohol', [
+        { value: 'none', label: L('不喝', 'None') },
+        { value: 'occasional', label: L('偶尔', 'Occasionally') },
+        { value: 'weekly', label: L('每周几次', 'A few times a week') },
+        { value: 'daily', label: L('几乎每天', 'Almost daily') },
+        { value: 'quit', label: L('已戒', 'Quit') }
+      ], 'single') + '</div>' +
+      '<div class="q-group"><div class="q-head"><h3>' + L('抽烟吗？', 'Do you smoke?') + '</h3><span>' + L('吸烟会延缓溃疡愈合', 'Smoking slows ulcer healing') + '</span></div>' + chipGroup('smoke', [
+        { value: 'none', label: L('不吸', 'No') },
+        { value: 'occasional', label: L('偶尔', 'Occasionally') },
+        { value: 'daily', label: L('每天', 'Daily') },
+        { value: 'quit', label: L('已戒', 'Quit') }
+      ], 'single') + '</div>' +
       '<div class="q-group"><div class="q-head"><h3>' + L('这些会让它加重吗？', 'What makes it worse?') + '</h3><span>' + L('可多选', 'Multi-select') + '</span></div>' + chipGroup('diet', [
         { value: 'spicy', label: L('辛辣', 'Spicy') },
         { value: 'cold', label: L('生冷 / 冰饮', 'Cold food / iced drinks') },
@@ -1398,6 +1454,8 @@
   function mildReview() {
     const a = WA.state.mild.answers;
     const m = WA.state.mild;
+    const alcoholMap = { none: L('不喝', 'None'), occasional: L('偶尔', 'Occasionally'), weekly: L('每周几次', 'A few times a week'), daily: L('几乎每天', 'Almost daily'), quit: L('已戒', 'Quit') };
+    const smokeMap = { none: L('不吸', 'No'), occasional: L('偶尔', 'Occasionally'), daily: L('每天', 'Daily'), quit: L('已戒', 'Quit') };
     const chiefMap = { bloating: L('胀满', 'Bloating'), pain: L('隐痛', 'Dull ache'), burning: L('灼痛', 'Burning'), cramp: L('绞痛', 'Cramping'), fullness: L('早饱', 'Early fullness'), nausea: L('恶心', 'Nausea'), reflux: L('反酸', 'Reflux'), belch: L('打嗝', 'Belching'), shoulder: L('肩背放射痛', 'Shoulder/back pain'), unsure: L('说不清', 'Not sure') };
     const loc = BODY_LOCATIONS.find(function (x) { return x.id === a.location; });
     const durMap = { today: L('今天开始', 'Started today'), days: L('2–3 天', '2–3 days'), weeks: L('1–2 周', '1–2 weeks'), month: L('1 个月以上', 'Over a month'), recurrent: L('反复 3 个月以上', 'Recurring 3+ months') };
@@ -1415,10 +1473,11 @@
         '<div class="review-row"><span>' + L('部位', 'Location') + '</span><strong>' + (loc ? tx(loc.label) : L('未填写', 'Not set')) + '</strong><button type="button" class="text-link small" data-action="mild-goto" data-step="1">' + L('修改', 'Edit') + '</button></div>' +
         '<div class="review-row"><span>' + L('时间 / 程度', 'Timing / severity') + '</span><strong>' + (durMap[a.duration] || L('未填写', 'Not set')) + ' · ' + (a.severity == null ? 5 : a.severity) + '/10 · ' + painInfo(a.severity).title + '</strong><button type="button" class="text-link small" data-action="mild-goto" data-step="1">' + L('修改', 'Edit') + '</button></div>' +
         '<div class="review-row"><span>' + L('你的描述', 'Your words') + '</span><strong class="review-text">' + (esc(a.description) || L('没有写，也可以。', 'You can leave this blank.')) + '</strong><button type="button" class="text-link small" data-action="mild-goto" data-step="2">' + L('修改', 'Edit') + '</button></div>' +
+        '<div class="review-row"><span>' + L('饮酒 / 吸烟', 'Alcohol / smoking') + '</span><strong>' + (alcoholMap[a.alcohol] || L('未填写', 'Not set')) + ' · ' + (smokeMap[a.smoke] || L('未填写', 'Not set')) + '</strong><button type="button" class="text-link small" data-action="mild-goto" data-step="3">' + L('修改', 'Edit') + '</button></div>' +
         '<div class="review-row"><span>' + L('情绪 / 睡眠', 'Mood / sleep') + '</span><strong>' + (moodMap[a.mood] || L('未填写', 'Not set')) + ' · ' + (sleepMap[a.sleep] || L('未填写', 'Not set')) + '</strong><button type="button" class="text-link small" data-action="mild-goto" data-step="3">' + L('修改', 'Edit') + '</button></div>' +
         '<div class="review-row"><span>' + L('照片', 'Photos') + '</span><strong>' + (photos.length ? L('已记录 ' + photos.length + ' 张（只存本机）', photos.length + ' photo(s) on this device') : L('未上传，不影响分析', 'None — does not affect the analysis')) + '</strong><button type="button" class="text-link small" data-action="mild-goto" data-step="4">' + L('修改', 'Edit') + '</button></div>' +
       '</div>' +
-      '<div class="review-note">' + icon('info') + '<p>' + L('结果会给出“最值得关注的方向”，不是确诊。若你选过黑便、呕血、胸痛大汗或剧烈腹痛，系统会先中断并带你进入急救核对。', 'The result gives the most important direction to check — not a diagnosis. If you selected black stools, vomiting blood, chest pain with sweating or severe pain, the system will interrupt and route you to the danger check.') + '</p></div>' +
+      '<div class="review-note">' + icon('info') + '<p>' + L('结果会给出“优先排查的方向”，不是确诊。若你选过黑便、呕血、胸痛大汗或剧烈腹痛，系统会先中断并带你进入急救核对。', 'The result gives the most important direction to check — not a diagnosis. If you selected black stools, vomiting blood, chest pain with sweating or severe pain, the system will interrupt and route you to the danger check.') + '</p></div>' +
       '<div class="flow-actions sticky-actions"><button type="button" class="btn btn-ghost" data-action="mild-back">' + icon('back') + L('上一步', 'Back') + '</button><button type="button" class="btn btn-primary" data-action="analyze-mild">' + L('开始分析', 'Analyse my answers') + icon('arrow') + '</button></div>' +
     '</div>';
   }
@@ -1461,7 +1520,7 @@
   function urgencyMeta(urgency) {
     if (urgency === 'red') return {
       label: L('需要立即处理', 'Needs immediate care'),
-      short: L('不要继续自测', 'Stop self-checking'),
+      short: L('不要继续填表', 'Stop filling in forms'),
       tone: 'red',
       text: L('你的答案里有需要急诊评估的信号。先处理危险，再谈“像什么病”。', 'Your answers include signals that need emergency assessment. Deal with danger first, then discuss “what it might be”.')
     };
@@ -1497,7 +1556,7 @@
   S.result = function () {
     const r = WA.state.result;
     if (!r) {
-      return '<div class="page result-page">' + emptyState(L('还没有分析结果。先完成一次自测。', 'No result yet. Complete a check first.')) + '<div class="flow-actions"><button type="button" class="btn btn-primary" data-action="home">' + L('回首页', 'Back home') + '</button></div></div>';
+      return '<div class="page result-page">' + emptyState(L('还没有分析结果。先完成一次判断。', 'No result yet. Complete a check first.')) + '<div class="flow-actions"><button type="button" class="btn btn-primary" data-action="home">' + L('回首页', 'Back home') + '</button></div></div>';
     }
     const c = r.condition || WA.CONDITIONS[r.conditionId] || WA.CONDITIONS.functional;
     const pattern = r.pattern || WA.PATTERNS[r.patternId] || null;
@@ -1517,8 +1576,8 @@
 
     const head = '<header class="result-head">' +
       '<div>' + kicker(L('结果说明', 'YOUR RESULT')) +
-        '<h1>' + L('你的下一步', 'Your next step') + '</h1>' +
-        '<p class="result-meta">' + WA.formatDate(r.createdAt) + ' · ' + (isMild ? L('全面测评', 'Full check') : L('定向排查', 'Focused triage')) + ' · ' + L('结果不保存在服务器', 'Not stored on a server') + '</p>' +
+        '<h1>' + L('初步检查报告', 'Initial check report') + '</h1>' +
+        '<p class="result-meta">' + WA.formatDate(r.createdAt) + ' · ' + (isMild ? L('详细记录', 'Detailed record') : L('快速排查', 'Focused check')) + ' · ' + L('结果不保存在服务器', 'Not stored on a server') + '</p>' +
       '</div>' +
       '<div class="result-actions">' +
         '<button type="button" class="btn btn-ghost btn-small bigtext-toggle' + (WA.state.settings.bigText ? ' is-on' : '') + '" data-action="toggle-result-big" aria-pressed="' + !!WA.state.settings.bigText + '">' + icon('file') + L('大字模式', 'Large text') + '</button>' +
@@ -1539,11 +1598,11 @@
     '</div>' : '';
 
     const top = '<section class="result-top tone-' + u.tone + '">' +
-      '<div class="rt-kicker"><span>' + L('最值得关注', 'MOST IMPORTANT TO CHECK') + '</span><span class="rt-match">' + (r.matchLabel || L('线索匹配', 'Clue match')) + '</span></div>' +
+      '<div class="rt-kicker"><span>' + L('优先排查的方向', 'Direction to check first') + '</span><span class="rt-match">' + (r.matchLabel || L('线索匹配', 'Clue match')) + '</span></div>' +
       '<div class="rt-main"><span class="rt-icon">' + icon(isCardiac ? 'heart' : 'stomach') + '</span><div><h2>' + tx(c.name) + '</h2><p>' + tx(c.short) + '</p></div></div>' +
       resultReasonChips(r.reasons) +
       '<p class="rt-why">' + tx(c.why) + '</p>' +
-      '<div class="rt-foot"><div><small>' + L('优先科室', 'Priority clinic') + '</small><strong>' + tx(c.dept) + '</strong></div><div><small>' + L('建议节奏', 'Timing') + '</small><strong>' + u.short + '</strong></div><div><small>' + L('结果性质', 'What this is') + '</small><strong>' + L('分诊方向，不是确诊', 'Triage, not diagnosis') + '</strong></div></div>' +
+      '<div class="rt-foot"><div><small>' + L('优先科室', 'Priority clinic') + '</small><strong>' + tx(c.dept) + '</strong></div><div><small>' + L('建议节奏', 'Timing') + '</small><strong>' + u.short + '</strong></div><div><small>' + L('结果性质', 'What this is') + '</small><strong>' + L('就医方向，不是确诊', 'Care direction, not diagnosis') + '</strong></div></div>' +
     '</section>';
 
     const cardiacCallout = isCardiac ? '<div class="critical-route">' +
@@ -1582,7 +1641,7 @@
     const nearby = '<section class="nearby-card">' +
       '<div class="nearby-head"><span class="nearby-icon">' + icon('hospital') + '</span><div><h2>' + L('按定位找附近医院', 'Find nearby hospitals') + '</h2><p>' + L('优先科室：', 'Priority clinic: ') + tx(hosp.spec) + '</p></div>' +
         '<span class="nearby-loc">' + icon('pin') + (hosp.hasLoc ? L('位置已填写', 'Location set') : L('未定位', 'No location')) + '</span></div>' +
-      '<p class="nearby-note">' + L('按你的位置搜索附近正规医院，不限定三甲：三甲、三乙、二级公立或半公立都可以。急症优先选有 24 小时急诊的医院；地图结果为实时搜索，不是广告推荐。', 'Search nearby accredited hospitals based on your location — not limited to top-tier. Tertiary, secondary, public or semi-public hospitals are all acceptable. For emergencies, choose one with a 24-hour emergency department. Results are live searches, not ads.') + ' ' +
+      '<p class="nearby-note">' + L('按你的位置搜索附近正规医院，不限定三甲：三甲、三乙、二级公立或半公立都可以。急症优先选有 24 小时急诊的医院。', 'Search nearby accredited hospitals based on your location — not limited to top-tier. Tertiary, secondary, public or semi-public hospitals are all acceptable. For emergencies, choose one with a 24-hour emergency department.') + ' ' +
         (hosp.hasCoords
           ? L('手机装了高德会打开 App，按当前坐标附近搜；高德网页版不支持坐标中心，只会按城市搜。', 'With the Amap app installed, it opens at your coordinates. Amap web ignores the coordinate centre and searches by city only.')
           : L('手动地址没有坐标：高德会按你填的区 / 市列出结果，不能精确到门牌；要精确附近请先开启定位。', 'A manual address has no coordinates: Amap lists results by your district / city, not by door number. Turn on location for a true nearby search.')) + '</p>' +
@@ -1605,7 +1664,7 @@
     '</section>';
 
     const safety = '<section class="safety-card">' +
-      '<div class="safety-head">' + icon('alert') + '<div><h2>' + L('出现这些情况，停止自测，立即就医', 'If these appear, stop self-checking and seek care now') + '</h2><p>' + L('它们比“像哪种胃病”更重要。', 'They matter more than “which stomach condition this looks like”.') + '</p></div></div>' +
+      '<div class="safety-head">' + icon('alert') + '<div><h2>' + L('出现这些情况，停止填表，立即就医', 'If these appear, stop and seek care now') + '</h2><p>' + L('它们比“像哪种胃病”更重要。', 'They matter more than “which stomach condition this looks like”.') + '</p></div></div>' +
       '<ul class="safety-list">' + redFlags.map(function (f) { return '<li><span>!</span>' + (typeof f === 'string' ? f : tx(f.title || f)) + '</li>'; }).join('') + '</ul>' +
     '</section>';
 
@@ -1616,7 +1675,11 @@
 
     const actions = '<div class="result-bottom-actions"><button type="button" class="btn btn-primary" data-action="home">' + L('回首页', 'Back home') + '</button><button type="button" class="btn btn-ghost" data-action="print-result">' + icon('print') + L('打印 / 存 PDF', 'Print / PDF') + '</button><button type="button" class="btn btn-ghost" data-action="restart-check">' + L('重新测一次', 'Start over') + '</button></div>';
 
-    return '<div class="page result-page' + (WA.state.settings.bigText ? ' is-big' : '') + '">' + head + banner + emergencyAction + top + cardiacCallout +
+    const histBanner = WA.state.resultHistory ? '<div class="hist-banner">' + icon('clock') +
+      '<div><strong>' + L('这是历史记录', 'A past result') + '</strong><p>' + WA.formatDate(r.createdAt) + ' · ' + L('不是今天的检查', 'not from today') + '</p></div>' +
+      '<button type="button" class="btn btn-ghost btn-small" data-action="open-history">' + L('返回列表', 'Back to list') + '</button></div>' : '';
+
+    return '<div class="page result-page' + (WA.state.settings.bigText ? ' is-big' : '') + '">' + histBanner + head + banner + emergencyAction + top + cardiacCallout +
       '<div class="result-two-col">' + doNow + ask + '</div>' + tests + patternCard + plan + nearby + learn + safety + disclaimer + actions + '</div>';
   };
 })();

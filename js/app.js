@@ -1,4 +1,4 @@
-/* 胃安 / TummyBuddy — 启动 */
+/* 胃安 / Weisafety — 启动 */
 (function () {
   'use strict';
   const WA = window.WA;

@@ -1,4 +1,4 @@
-/* 胃安 / TummyBuddy — 小安陪伴智能体
+/* 胃安 / Weisafety — 固定问答面板
    一个纯本地的对话助手：不训练模型、不调外部接口，答案来自项目内整理的健康教育内容与分诊规则。
    边界：不做诊断、不开处方、不给剂量；出现危险信号立即引导拨打 120。 */
 (function () {
@@ -144,10 +144,10 @@
     },
     {
       id: 'test',
-      tags: ['要不要做自测', '自测', '测一下', '怎么测', '测评'],
-      q: { zh: '我该先做自测吗？', en: 'Should I do the self-check?' },
+      tags: ['要不要做判断', '判断', '测一下', '怎么测', '记录'],
+      q: { zh: '要先做判断吗？', en: 'Should I do the check first?' },
       a: {
-        zh: '如果现在有剧烈腹痛、呕血黑便、胸痛大汗、晕厥，别做自测，直接 120。\n没有这些，可以做一次“缓”测评（6–8 分钟），它会帮你把症状、部位、饮食睡眠整理成一页，看医生时直接照着说。\n结果只是分诊方向，不是诊断。',
+        zh: '如果现在有剧烈腹痛、呕血黑便、胸痛大汗、晕厥，别做判断，直接 120。\n没有这些，可以按 5 个小段记录症状、部位、饮食睡眠和用药，生成一页摘要，看医生时直接照着说。\n结果只是就医方向，不是诊断。',
         en: 'If you have severe pain, vomiting blood or black stools, chest pain with sweating, or fainting right now, skip the check and call 120.\nOtherwise the full check (6–8 minutes) organises your symptoms, location, food and sleep into one page you can read out at the clinic.\nThe result is a triage direction, not a diagnosis.'
       },
       chips: ['dept', 'gastroscopy', 'cancer']
@@ -204,10 +204,10 @@
     },
     {
       id: 'who',
-      tags: ['你是谁', 'ai', '机器人', '人工智能', '小安'],
+      tags: ['你是谁', 'ai', '机器人', '人工智能', '问答'],
       q: { zh: '你是医生吗？', en: 'Are you a doctor?' },
       a: {
-        zh: '我是小安，一个陪你整理思路的电子胃——不是医生，也不做诊断。\n我能做的是：把症状问清楚、告诉你该挂哪科、哪些情况要立刻就医、检查和用药的常见误区。\n拿不准的时候，我会让你去做自测，或者直接去看医生。',
+        zh: '这里是胃安的固定问答，不是 AI 医生，也不做诊断。\n内容涵盖：该挂哪科、哪些情况要立刻就医、检查和用药的常见误区。\n每条回答都是预先写好的固定条目，不会根据你的说法临时生成。',
         en: 'I am An, a little digital stomach who helps you organise your thoughts — not a doctor, and I do not diagnose.\nWhat I can do: help you describe symptoms, point you to the right clinic, flag when to seek care immediately, and clear up common myths about tests and medicines.\nWhen I am unsure, I will send you to the self-check or to a real doctor.'
       },
       chips: ['test', 'dept', 'gastroscopy']
@@ -312,7 +312,7 @@
     msg('me', text);
     inputEl.value = '';
     state.busy = true;
-    statusEl.textContent = L('小安正在想…', 'An is thinking…');
+    statusEl.textContent = L('正在查找条目…', 'Looking up an entry…');
     const typing = document.createElement('div');
     typing.className = 'anp-msg bot';
     typing.innerHTML = '<span class="anp-typing"><i></i><i></i><i></i></span>';
@@ -322,7 +322,7 @@
     setTimeout(function () {
       if (typing.parentNode) typing.parentNode.removeChild(typing);
       state.busy = false;
-      statusEl.textContent = L('随时可以问', 'Ask me anything');
+      statusEl.textContent = L('固定条目', 'Fixed entries');
 
       if (hitEmergency(text)) {
         msg('alert', emergencyCard());
@@ -344,7 +344,7 @@
       const item = match(text);
       if (item) { reply(item); return; }
 
-      msg('bot', L('这个问题我还答不好。你可以换个说法，或者点下面的问题。\n如果是具体的症状，做一次自测会更清楚；拿不准要不要就医时，也可以直接问我“什么时候要急诊”。',
+      msg('bot', L('这个问题我还答不好。你可以换个说法，或者点下面的问题。\n如果是具体的症状，做一次判断会更清楚；拿不准要不要就医时，也可以直接问我“什么时候要急诊”。',
         'I am not sure about that one. Try rephrasing, or tap a question below.\nFor specific symptoms, the self-check gives a clearer picture; if you are unsure whether to seek care, ask me “when is it an emergency”.'));
       setChips(QUICK);
     }, 420 + Math.min(500, text.length * 18));
@@ -355,9 +355,9 @@
     const timeWord = h < 6 ? L('这么晚还没睡', 'Still up') : h < 11 ? L('早上好', 'Good morning') : h < 14 ? L('中午好', 'Good afternoon') : h < 19 ? L('下午好', 'Good afternoon') : L('晚上好', 'Good evening');
     const p = WA.state.profile || {};
     let extra = '';
-    if (!p.contactPhone) extra = L('\n顺手提醒：急救卡里还没有紧急联系人，补上只要 30 秒。', '\nOne thing: your emergency card has no contact yet — adding one takes 30 seconds.');
+    if (!p.contactPhone) extra = L('\n顺手提醒：急救卡里还没有紧急联系人，建议补上。', '\nOne thing: your emergency card has no contact yet — worth adding.');
     else if (!WA.state.location || !WA.state.location.lat) extra = L('\n如果要找附近医院，记得先开定位，我可以带你过去。', '\nIf you want nearby hospitals, turn on location and I will take you there.');
-    msg('bot', timeWord + L('，我是小安。\n胃胀、反酸、胃痛，或者只是想知道该不该去医院，都可以问我。', ', I am An.\nBloating, reflux, stomach pain — or just wondering whether to see a doctor — ask me anything.') + extra);
+    msg('bot', timeWord + L('，这里是胃安的固定问答。\n胃胀、反酸、胃痛，或者只是想知道该不该去医院，可以点下面的问题。', ', these are Weisafety’s fixed FAQ entries.\nBloating, reflux, stomach pain — or just wondering whether to see a doctor — pick a question below.') + extra);
     setChips(QUICK);
   }
 
@@ -405,13 +405,13 @@
     const wrap = document.createElement('div');
     wrap.className = 'anp';
     wrap.innerHTML =
-      '<button type="button" class="anp-fab" data-anp-open aria-label="' + esc(L('打开小安，随时问问题', 'Open An and ask a question')) + '" data-label="' + esc(L('问我', 'Ask me')) + '">' +
+      '<button type="button" class="anp-fab" data-anp-open aria-label="' + esc(L('打开常见问题', 'Open the FAQ')) + '" data-label="' + esc(L('问答', 'FAQ')) + '">' +
         WA.mascot(46) + '<span class="anp-dot"></span>' +
       '</button>' +
-      '<section class="anp-panel" hidden aria-label="' + esc(L('小安对话', 'Chat with An')) + '">' +
+      '<section class="anp-panel" hidden aria-label="' + esc(L('常见问题', 'FAQ')) + '">' +
         '<header class="anp-head">' +
           '<span class="anp-ava">' + WA.mascot(40) + '</span>' +
-          '<div><strong>' + esc(L('小安', 'An')) + '</strong><small class="anp-status"><i></i><span id="anp-status">' + esc(L('随时可以问', 'Ask me anything')) + '</span></small></div>' +
+          '<div><strong>' + esc(L('问答', 'FAQ')) + '</strong><small class="anp-status"><i></i><span id="anp-status">' + esc(L('固定条目', 'Fixed entries')) + '</span></small></div>' +
           '<button type="button" class="anp-close" data-anp-close aria-label="' + esc(L('关闭', 'Close')) + '">' + WA.icon('close') + '</button>' +
         '</header>' +
         '<div class="anp-log" id="anp-log" role="log" aria-live="polite"></div>' +
@@ -420,7 +420,7 @@
           '<input id="anp-input" type="text" autocomplete="off" placeholder="' + esc(L('说说哪里不舒服…', 'Tell me what is wrong…')) + '" aria-label="' + esc(L('输入问题', 'Type a question')) + '">' +
           '<button type="submit" class="anp-send" aria-label="' + esc(L('发送', 'Send')) + '">' + WA.icon('send') + '</button>' +
         '</form>' +
-        '<p class="anp-note">' + esc(L('小安不是医生，不做诊断、不开药。对话只在本页内存中，刷新即清除。', 'An is not a doctor and cannot diagnose or prescribe. This chat stays in memory and is cleared on refresh.')) + ' <button type="button" class="anp-clear" data-anp-clear>' + esc(L('清空对话', 'Clear')) + '</button></p>' +
+        '<p class="anp-note">' + esc(L('这些回答是固定条目，不是 AI 生成。它们不做诊断、不开药；对话只在本页内存中，刷新即清除。', 'These answers are fixed entries, not AI output. They do not diagnose or prescribe. This panel stays in memory and is cleared on refresh.')) + ' <button type="button" class="anp-clear" data-anp-clear>' + esc(L('清空对话', 'Clear')) + '</button></p>' +
       '</section>';
     document.body.appendChild(wrap);
 

@@ -1,4 +1,4 @@
-/* 胃安 / TummyBuddy — 内容与医学分诊数据
+/* 胃安 / Weisafety — 内容与医学分诊数据
    本文件只提供健康教育与就医方向参考，不构成诊断或处方。 */
 (function () {
   'use strict';
